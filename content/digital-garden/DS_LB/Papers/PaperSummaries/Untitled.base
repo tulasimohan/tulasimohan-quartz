@@ -1,0 +1,20 @@
+views:
+  - type: table
+    name: Table
+    filters:
+      and:
+        - file.folder == "Papers/PaperSummaries"
+    order:
+      - file.name
+      - year
+      - techniques
+      - authors
+      - problems
+    sort:
+      - property: year
+        direction: ASC
+    columnSize:
+      file.name: 653
+      note.year: 92
+      note.techniques: 752
+      note.authors: 380

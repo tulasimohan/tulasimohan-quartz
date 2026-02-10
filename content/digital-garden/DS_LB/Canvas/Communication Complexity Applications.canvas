@@ -1,0 +1,32 @@
+{
+	"nodes":[
+		{"id":"9c4ff2056cb43859","type":"group","x":89,"y":-199,"width":333,"height":499,"label":"Applications"},
+		{"id":"142427dd603be627","type":"group","x":-546,"y":-172,"width":292,"height":427,"label":"Ideas"},
+		{"id":"59bf7351347eb048","type":"text","text":"by Anup Rao","x":-565,"y":-364,"width":187,"height":50},
+		{"id":"634dce85a70716fe","type":"text","text":"Communication Complexity","x":-186,"y":-21,"width":248,"height":60},
+		{"id":"1bf0685f22870fd7","type":"text","text":"Matrix Analysis","x":-526,"y":-152,"width":250,"height":60},
+		{"id":"27c7fe8481efb240","type":"text","text":"Geometry","x":-518,"y":-76,"width":208,"height":60},
+		{"id":"67b6d36fa4d4ba02","type":"text","text":"Prob. theory","x":-519,"y":7,"width":234,"height":60},
+		{"id":"3d9dd7a3f9e5f8a9","type":"text","text":"Information theory","x":-524,"y":80,"width":264,"height":60},
+		{"id":"fb65a0c1fc3eeb9d","type":"text","text":"Ramsey theory","x":-525,"y":175,"width":256,"height":50},
+		{"id":"a19cef80023ff55d","type":"text","text":"Proofs","x":144,"y":-99,"width":174,"height":60},
+		{"id":"3b3e38a4ee7b21b4","type":"text","text":"Circuits","x":146,"y":-179,"width":219,"height":60},
+		{"id":"10afa1be01762358","type":"text","text":"Streaming/ Branching Programs","x":152,"y":-19,"width":250,"height":60},
+		{"id":"b9b860e49bdc12fa","type":"text","text":"Data Structures","x":151,"y":56,"width":221,"height":60},
+		{"id":"e3af1204953d20a3","type":"text","text":"Ext. Complexity of Polytopes","x":147,"y":137,"width":250,"height":60},
+		{"id":"73a4934c32c7b13d","type":"text","text":"Distributed Computing","x":148,"y":220,"width":179,"height":60}
+	],
+	"edges":[
+		{"id":"5f693de91add41ba","fromNode":"1bf0685f22870fd7","fromSide":"right","toNode":"634dce85a70716fe","toSide":"left"},
+		{"id":"f3bdb8ccf8665ae6","fromNode":"27c7fe8481efb240","fromSide":"right","toNode":"634dce85a70716fe","toSide":"left"},
+		{"id":"59e36c0661748ada","fromNode":"67b6d36fa4d4ba02","fromSide":"right","toNode":"634dce85a70716fe","toSide":"left"},
+		{"id":"0e6a8f240ef91059","fromNode":"3d9dd7a3f9e5f8a9","fromSide":"right","toNode":"634dce85a70716fe","toSide":"left"},
+		{"id":"23ab0585add86316","fromNode":"fb65a0c1fc3eeb9d","fromSide":"right","toNode":"634dce85a70716fe","toSide":"left"},
+		{"id":"c482e72f3729674d","fromNode":"634dce85a70716fe","fromSide":"right","toNode":"3b3e38a4ee7b21b4","toSide":"left"},
+		{"id":"cbe5dfafab9b74ea","fromNode":"634dce85a70716fe","fromSide":"right","toNode":"a19cef80023ff55d","toSide":"left"},
+		{"id":"440ef465b2c6e6c7","fromNode":"634dce85a70716fe","fromSide":"right","toNode":"10afa1be01762358","toSide":"left"},
+		{"id":"689d4f37886bc75a","fromNode":"634dce85a70716fe","fromSide":"right","toNode":"b9b860e49bdc12fa","toSide":"left"},
+		{"id":"79be7d84a167580a","fromNode":"634dce85a70716fe","fromSide":"right","toNode":"e3af1204953d20a3","toSide":"left"},
+		{"id":"2f884b97e579e540","fromNode":"634dce85a70716fe","fromSide":"right","toNode":"73a4934c32c7b13d","toSide":"left"}
+	]
+}

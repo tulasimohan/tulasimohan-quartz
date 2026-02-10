@@ -1,0 +1,51 @@
+Higher Lower Bounds for Near-Neighbor and Further Rich Problems
+Linear-Space Data Structures for Range Mode Query in Arrays
+Using hashing to solve the dictionary problem (in external memory)
+Cell probe complexity - a survey
+An Adaptive Step Toward the Multiphase Conjecture
+Dynamic Ordered Sets with Approximate Queries, Approximate Heaps and Soft Heaps
+Higher Cell Probe Lower Bounds for Evaluating Polynomials
+Cell-Probe Lower Bounds for Bit Stream Computation
+The Cell Probe Complexity of Dynamic Range Counting
+Lower bounds for dynamic connectivity
+On the Complexity of the (Approximate) Nearest Colored Node Problem
+(Worst-Case) Optimal Adaptive Dynamic Bitvectors
+Optimal succinct rank data structure via approximate nonnegative tensor decomposition
+New amortized cell-probe lower bounds for dynamic problems
+A directed isoperimetric inequality with application to bregman near neighbor lower bounds
+Randomized Approximate Nearest Neighbor Search with Limited Adaptivity
+Lower Bounds on Near Neighbor Search via Metric Expansion
+Non-Adaptive Data Structure Bounds for Dynamic Predecessor
+Fully Dynamic Connectivity in $O(\log n(\log\log n)^2)$ Amortized Expected Time
+Simulation beats richness: new data-structure lower bounds
+Unifying the Landscape of Cell-Probe Lower Bounds
+Cell-Probe Lower Bounds for Succinct Partial Sums
+Lower bounds for predecessor searching in the cell probe model
+A generalization of a lower bound technique due to Fredman and Saks
+Simple Average-Case Lower Bounds for Approximate Near-Neighbor from Isoperimetric Inequalities
+Equivalence of Systematic Linear Data Structures and Matrix Rigidity
+Lower Bounds on Non-Adaptive Data Structures Maintaining Sets of Numbers, from Sunflowers
+Lower Bounds for Oblivious Near-Neighbor Search
+Tighter Lower Bounds for Nearest Neighbor Search and Related Problems in the Cell Probe Model
+Stronger Cell Probe Lower Bounds via Local PRGs
+Dynamic Integer Sets with Optimal Rank, Select, and Predecessor Search
+Don't rush into a union: take time to find your roots
+Near-optimal fully-dynamic graph connectivity
+Optimal bounds for the predecessor problem and related problems
+The cell probe complexity of succinct data structures
+On dynamic bit-probe complexity
+Adapt or die: Polynomial lower bounds for non-adaptive dynamic data structures
+Amortized Dynamic Cell-Probe Lower Bounds from Four-Party Communication
+New Unconditional Hardness Results for Dynamic and Online Problems
+Upper and lower bounds on the power of advice
+Crossing the logarithmic barrier for dynamic Boolean data structure lower bounds
+Yes, There is an Oblivious RAM Lower Bound!
+A lower bound for finding predecessors in Yao's cell probe model
+Tight bounds for the partial-sums problem
+The bit probe complexity measure revisited
+Super-logarithmic Lower Bounds for Dynamic Graph Problems
+Randomization does not help searching predecessors
+Mihai Pătraşcu: obituary and open problems
+Static data structure lower bounds imply rigidity
+Tight cell probe bounds for succinct Boolean matrix-vector multiplication
+Local decodability of the Burrows-Wheeler transform

@@ -1,0 +1,360 @@
+{
+	"nodes":[
+		{
+			"id":"1a3a315bbe51b372",
+			"type":"group",
+			"styleAttributes":{},
+			"x":-1581,
+			"y":-624,
+			"width":401,
+			"height":308,
+			"label":"Communication Problems"
+		},
+		{
+			"id":"8ccafbb20250916e",
+			"type":"group",
+			"styleAttributes":{},
+			"x":-2020,
+			"y":-640,
+			"width":349,
+			"height":351,
+			"label":"Static DS Problems"
+		},
+		{
+			"id":"94ad4c339c4a8b9d",
+			"type":"group",
+			"styleAttributes":{},
+			"x":-1671,
+			"y":-1195,
+			"width":321,
+			"height":360,
+			"label":"Definitions"
+		},
+		{
+			"id":"d3d331da58d89209",
+			"type":"group",
+			"styleAttributes":{},
+			"x":-589,
+			"y":-1015,
+			"width":486,
+			"height":143,
+			"label":"DS vs CC"
+		},
+		{
+			"id":"3ceba467929ad107",
+			"type":"group",
+			"styleAttributes":{},
+			"x":-1168,
+			"y":-1310,
+			"width":340,
+			"height":183,
+			"label":"Structured Models"
+		},
+		{
+			"id":"0d8c1085cf0cc27d",
+			"type":"text",
+			"text":"3. **Richness technique**",
+			"styleAttributes":{},
+			"x":-854,
+			"y":-554,
+			"width":313,
+			"height":50
+		},
+		{
+			"id":"5cf991976650930d",
+			"type":"text",
+			"text":"4. **Round elimination technique**",
+			"styleAttributes":{},
+			"x":-854,
+			"y":-394,
+			"width":313,
+			"height":50
+		},
+		{
+			"id":"3f7611ed5906bbd4",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^09a188|Lemma 5]] \nrichness $\\implies$ large 1-monochromatic rectangle",
+			"styleAttributes":{},
+			"x":-326,
+			"y":-720,
+			"width":360,
+			"height":80
+		},
+		{
+			"id":"f0a0558ba4b27c57",
+			"type":"text",
+			"text":"$(u,v)$ [[Notes/Miltersen, Nisan, Safra, Wigderson#^02c2c8|richness]]",
+			"styleAttributes":{},
+			"x":-1651,
+			"y":-915,
+			"width":250,
+			"height":50
+		},
+		{
+			"id":"0991f2151f5ce5bc",
+			"type":"text",
+			"text":"$[t,a,b]^A$ [[Notes/Miltersen, Nisan, Safra, Wigderson#^7fea2b|protocol]]",
+			"styleAttributes":{},
+			"x":-1651,
+			"y":-965,
+			"width":250,
+			"height":50
+		},
+		{
+			"id":"3a16c0000a560172",
+			"type":"text",
+			"text":"$[a,b]$ [[Notes/Miltersen, Nisan, Safra, Wigderson#^d55d28|protocol]]",
+			"styleAttributes":{},
+			"x":-1651,
+			"y":-1015,
+			"width":250,
+			"height":50
+		},
+		{
+			"id":"c1d5d777237cc594",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^ab4de4|New Communication Problem]] $P_m(f)$",
+			"styleAttributes":{},
+			"x":-1651,
+			"y":-1075,
+			"width":250,
+			"height":60
+		},
+		{
+			"id":"7f019ce42ce287d5",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^920054|Static DSP]]",
+			"styleAttributes":{},
+			"x":-1651,
+			"y":-1125,
+			"width":160,
+			"height":50
+		},
+		{
+			"id":"c9f31e72905e6e24",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^873ea3| (s,w,t) scheme/Solution]]",
+			"styleAttributes":{},
+			"x":-1651,
+			"y":-1175,
+			"width":281,
+			"height":50
+		},
+		{
+			"id":"2cf8dceaa3b315bd",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^b54aa6|Theorem 11]]\nLSD lower bound",
+			"styleAttributes":{},
+			"x":-246,
+			"y":-415,
+			"width":280,
+			"height":61
+		},
+		{
+			"id":"3b5d4a8872d01eab",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^962676|Theorem 12]]\nSPAN lower bound",
+			"styleAttributes":{},
+			"x":-243,
+			"y":-319,
+			"width":250,
+			"height":60
+		},
+		{"id":"e5351772c636270a","type":"text","text":"Theorem 7\n$MEM_{k,\\ell}$ lower bound ","x":-246,"y":-495,"width":206,"height":51},
+		{"id":"aa0baa421a396b73","type":"text","text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#Prefix Parity|Theorem 15]]\nPrefix Parity lower bound","x":-885,"y":-289,"width":287,"height":60},
+		{"id":"fc0b5049f406120a","type":"text","text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^0ca5a1|Theorem 19]]\nGreater than lower bound ","x":-883,"y":-229,"width":257,"height":61},
+		{"id":"e02cc82dd7d313cf","type":"text","text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#Round Elimination technique|Round elimination lemma]]","x":-870,"y":-108,"width":250,"height":50},
+		{
+			"id":"b40d7b6d613e7d36",
+			"type":"text",
+			"text":"[[CC Problems/Membership|Membership]] $MEM_{N,\\ell}$",
+			"styleAttributes":{},
+			"x":-1541,
+			"y":-614,
+			"width":250,
+			"height":50
+		},
+		{
+			"id":"905ad0ecbfd3149e",
+			"type":"text",
+			"text":"[[SetDisjointness|Disjointness]] $DISJ_{N,k,\\ell}$ ",
+			"styleAttributes":{},
+			"x":-1540,
+			"y":-564,
+			"width":223,
+			"height":51
+		},
+		{
+			"id":"58e450404bdd0f40",
+			"type":"text",
+			"text":"[[CC Problems/Span|Span Problem]]",
+			"styleAttributes":{},
+			"x":-1537,
+			"y":-513,
+			"width":223,
+			"height":50
+		},
+		{
+			"id":"54dfe7a86a777640",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^db8ec8|Lemma 2]]\ncontant round CC protocol $\\implies$ DS scheme",
+			"styleAttributes":{},
+			"x":-569,
+			"y":-943,
+			"width":451,
+			"height":62
+		},
+		{
+			"id":"1949bace804301c2",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^48662c|Lemma 1]]\nDS scheme $\\implies$ CC protocol",
+			"styleAttributes":{},
+			"x":-568,
+			"y":-1003,
+			"width":333,
+			"height":60
+		},
+		{
+			"id":"e087a817bc20415e",
+			"type":"text",
+			"text":"2. Communication Complexity vs Cell Probe Complexity",
+			"styleAttributes":{},
+			"x":-1135,
+			"y":-952,
+			"width":380,
+			"height":70
+		},
+		{
+			"id":"faafeb4c163ca5b6",
+			"type":"text",
+			"text":"1. [[Notes/Miltersen, Nisan, Safra, Wigderson#Introduction|Introduction]]",
+			"styleAttributes":{},
+			"x":-1135,
+			"y":-1040,
+			"width":250,
+			"height":50
+		},
+		{"id":"9e37acec7a5f640a","type":"text","text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#Richness Technique|Richness lemma]] ","x":-1290,"y":-108,"width":170,"height":50},
+		{"id":"9ff8e70af7e5a375","type":"text","text":"[[CC Problems/Prefix Parity|Prefix Parity]] $PAR_{N,\\ell}$","x":-1534,"y":-460,"width":222,"height":51},
+		{
+			"id":"f77c525b02aa0921",
+			"type":"text",
+			"text":"[[CC Problems/Greater than|Greater than]] $GT_n$",
+			"styleAttributes":{},
+			"x":-1532,
+			"y":-409,
+			"width":233,
+			"height":50
+		},
+		{
+			"id":"11ea3e341ab9881d",
+			"type":"text",
+			"text":"[[../DS Problems/Both/Range Queries/Range Reporting|Range Query]]",
+			"styleAttributes":{},
+			"x":-1989,
+			"y":-369,
+			"width":271,
+			"height":50
+		},
+		{
+			"id":"a1d8ae767e6c14a8",
+			"type":"text",
+			"text":"[[DS Problems/Static/Prefix Parity|Prefix Parity]]",
+			"styleAttributes":{
+				"border":null,
+				"shape":null
+			},
+			"lockedHeight":true,
+			"x":-1989,
+			"y":-459,
+			"width":250,
+			"height":60
+		},
+		{
+			"id":"b328c64a943ed196",
+			"type":"text",
+			"text":"[[../DS Problems/Both/Predecessor|Predecessor]]",
+			"styleAttributes":{},
+			"x":-1989,
+			"y":-545,
+			"width":250,
+			"height":50
+		},
+		{
+			"id":"79b4102d1289a45e",
+			"type":"text",
+			"text":"[[Notes/Miltersen, Nisan, Safra, Wigderson#^89c656|Dictionary]]",
+			"styleAttributes":{},
+			"x":-1989,
+			"y":-605,
+			"width":250,
+			"height":50
+		},
+		{
+			"id":"0ae35a71d6f1fed2",
+			"type":"text",
+			"text":"Layered Partition Model",
+			"styleAttributes":{},
+			"x":-1148,
+			"y":-1182,
+			"width":276,
+			"height":50
+		},
+		{
+			"id":"20ca673bcbf56340",
+			"type":"text",
+			"text":"Pointer machine model",
+			"styleAttributes":{},
+			"x":-1148,
+			"y":-1232,
+			"width":261,
+			"height":50
+		},
+		{
+			"id":"8b5d216473f6c574",
+			"type":"text",
+			"text":"Cell Probe Model",
+			"styleAttributes":{},
+			"x":-1148,
+			"y":-1292,
+			"width":250,
+			"height":60
+		}
+	],
+	"edges":[
+		{"id":"bd6569afa89c1799","fromNode":"faafeb4c163ca5b6","fromSide":"left","toNode":"94ad4c339c4a8b9d","toSide":"right","toEnd":"none"},
+		{"id":"5b7bc82b84b0c3d9","fromNode":"e087a817bc20415e","fromSide":"right","toNode":"d3d331da58d89209","toSide":"left","toEnd":"none"},
+		{"id":"4196977136ab7b7a","fromNode":"0d8c1085cf0cc27d","fromSide":"right","toNode":"2cf8dceaa3b315bd","toSide":"left","toEnd":"none"},
+		{"id":"bbf0aede34323114","fromNode":"0d8c1085cf0cc27d","fromSide":"right","toNode":"3b5d4a8872d01eab","toSide":"left","toEnd":"none"},
+		{
+			"id":"4cd1abc7197e3297",
+			"styleAttributes":{"path":"dotted"},
+			"fromNode":"0d8c1085cf0cc27d",
+			"fromSide":"left",
+			"toNode":"b40d7b6d613e7d36",
+			"toSide":"right",
+			"toEnd":"none",
+			"label":"LB"
+		},
+		{"id":"7479d64b788da177","fromNode":"0d8c1085cf0cc27d","fromSide":"left","toNode":"58e450404bdd0f40","toSide":"right","toEnd":"none","label":"LB"},
+		{"id":"25b930921f60a858","fromNode":"0d8c1085cf0cc27d","fromSide":"left","toNode":"905ad0ecbfd3149e","toSide":"right","toEnd":"none","label":"LB"},
+		{"id":"d9b484037a6f75ed","fromNode":"5cf991976650930d","fromSide":"left","toNode":"f77c525b02aa0921","toSide":"right","toEnd":"none","label":"LB"},
+		{"id":"2dde860a658445fd","fromNode":"a1d8ae767e6c14a8","fromSide":"left","toNode":"b328c64a943ed196","toSide":"left","label":"rdxn"},
+		{"id":"b1855006b70f6663","fromNode":"5cf991976650930d","fromSide":"left","toNode":"9ff8e70af7e5a375","toSide":"right","toEnd":"none","label":"LB"},
+		{
+			"id":"984ef7e4764e987d",
+			"styleAttributes":{},
+			"fromNode":"faafeb4c163ca5b6",
+			"fromSide":"top",
+			"toNode":"0ae35a71d6f1fed2",
+			"toSide":"bottom",
+			"toEnd":"none"
+		},
+		{"id":"0eadb69fb9ff0104","fromNode":"a1d8ae767e6c14a8","fromSide":"left","toNode":"11ea3e341ab9881d","toSide":"left","label":"rdxn"},
+		{"id":"da26687264d2b580","fromNode":"e5351772c636270a","fromSide":"left","toNode":"0d8c1085cf0cc27d","toSide":"right","toEnd":"none"},
+		{"id":"55b6959e24f69ada","fromNode":"aa0baa421a396b73","fromSide":"right","toNode":"5cf991976650930d","toSide":"right","toEnd":"none"},
+		{"id":"1c9307e61c3ba599","fromNode":"fc0b5049f406120a","fromSide":"right","toNode":"5cf991976650930d","toSide":"right","toEnd":"none"},
+		{"id":"7929622b7e6a11f2","fromNode":"3f7611ed5906bbd4","fromSide":"left","toNode":"0d8c1085cf0cc27d","toSide":"right","toEnd":"none"}
+	],
+	"metadata":{}
+}

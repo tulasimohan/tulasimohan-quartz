@@ -1,0 +1,41 @@
+# Compilation of Distinct Problems Studied
+
+- Near-neighbor search (static, dynamic, approximate)
+- Partial match problem
+- Range mode queries (static and dynamic)
+- Dictionary problem (external memory)
+- Membership, predecessor, rank, dynamic connectivity (surveyed across static & dynamic cases)
+- Dynamic set-disjointness (The Multiphase Problem)
+- Dynamic ordered sets with approximate SELECT, RANK, NEAREST-NEIGHBOR, approximate heaps, and soft heaps
+- Static/dynamic polynomial evaluation
+- Online L2-rearrangement distance in a bit stream
+- Dynamic weighted orthogonal range counting
+- Dynamic connectivity
+- Static Approximate Nearest Colored Node Problem
+- Adaptive dynamic bitvectors
+- Succinct rank data structures
+- Dynamic polynomial evaluation, dynamic online matrix-vector multiplication
+- Approximate Nearest Neighbor (ANN) search for Bregman divergences
+- Randomized approximate nearest neighbor search in Hamming space with limited adaptivity
+- Approximate Nearest Neighbor Search (general and in various norms like Hamming, \( \ell_{\infty} \))
+- Dynamic predecessor search (non-adaptive and adaptive models)
+- Vector-Matrix-Vector product (VMV), Orthogonal Vector Counting (OVC), Orthogonal Gap-Majority (OGMaj)
+- High-dimensional geometric, constant-dimensional geometric, and dynamic data structure problems (unification)
+- Partial sums, rank, select problems (succinct case)
+- Static and dynamic predecessor searching, rank parity, greater-than
+- Union-find, prefix sums, dynamic prefix sums
+- Online edit distance, Hamming distance, convolution, longest common subsequence (LCS)
+- Static/dynamic tree union-find, dynamic connectivity in trees
+- Dynamic interval union, batch partial sum, dynamic graph problems
+- Encrypted multi-maps, Searchable symmetric encryption, ORAM lower bounds
+- Static tree union-find, dynamic marking in trees
+- Dynamic bitvector operations
+- Static ANN via hashing
+- Distance oracles for sparse graphs
+- Inner product, vector-matrix-vector product (systematic linear model link to matrix rigidity)
+- Dynamic parameterized NP-hard problems (vertex cover, feedback vertex set, etc.)
+- Dynamic planar point location, dynamic transitive closure, dynamic Dyck languages/parentheses matching
+- Orthogonal range reporting, ball-inheritance problem
+- Dynamic integer sets with insert, delete, predecessor, successor, rank, select
+- Incremental connectivity, fully-dynamic connectivity, union-find
+- Certificates in data structures (partial match, reachability, range counting, stabbing)

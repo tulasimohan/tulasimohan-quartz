@@ -1,0 +1,10 @@
+# System files
+Icon?
+Icon
+.DS_Store
+Thumbs.db
+desktop.ini
+*.save
+~$*
+*.tmp
+._*

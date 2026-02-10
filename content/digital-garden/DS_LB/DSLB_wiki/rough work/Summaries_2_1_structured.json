@@ -1,0 +1,1598 @@
+[
+  {
+    "title": "Tighter Lower Bounds for Nearest Neighbor Search and Related Problems in the Cell Probe Model",
+    "authors": [
+      "Omer Barkol",
+      "Yuval Rabani"
+    ],
+    "year": 2002,
+    "model": "Cell-Probe (Static, Randomized, Two-Sided Error)",
+    "problem_studied": [
+      "Nearest Neighbor Search (NNS) in the Hamming Cube."
+    ],
+    "proof_techniques": [
+      "Reduction to Asymmetric Communication Complexity",
+      "Richness Technique"
+    ],
+    "new_contribution": "Proves significantly stronger lower bounds for randomized Nearest Neighbor Search (NNS) on the Hamming cube. The resulting time-space trade-off greatly improves the previous best bounds.\n- **Quantitative Leap:** Achieves a lower bound of $\\Omega(d/\\log n)$ on the search time, improving the $\\Omega(\\log d)$ bound from prior work by Borodin et al.. This is a major step toward proving the necessity of the \"curse of dimensionality\" for exact search.",
+    "dependencies": [
+      {
+        "technique": "Reduction to Asymmetric Communication Complexity",
+        "origin_paper": "Miltersen et al.",
+        "named_in": "Miltersen et al.",
+        "how_used": "The general framework of translating the cell-probe problem into an asymmetric communication game is used to derive the trade-off."
+      },
+      {
+        "technique": "Lower Bounds for NNS/Partial Match (Context)",
+        "origin_paper": "Borodin et al. (1999)",
+        "named_in": "Borodin et al.",
+        "how_used": "Provides the previous best lower bound ($\\Omega(\\log d)$) that this work significantly improves upon."
+      }
+    ],
+    "lower_bound": "**NNS on Hamming Cube (Randomized):** Query time $\\Omega(d/\\log n)$ for polynomial space data structures.\n**Trade-off:** Bounds take the form of a trade-off among the number of cells, cell size, and search time."
+  },
+  {
+    "title": "New amortized cell-probe lower bounds for dynamic problems",
+    "authors": [
+      "Sayan Bhattacharya",
+      "Monika Henzinger",
+      "Stefan Neumann"
+    ],
+    "year": 2019,
+    "model": "Cell-Probe (Dynamic, Amortized)",
+    "problem_studied": [
+      "Dynamic Polynomial Evaluation",
+      "Dynamic Online Matrix Vector Multiplication."
+    ],
+    "proof_techniques": [
+      "Amortized Lower Bound Framework (Generalization)",
+      "Chronogram Method / Information Transfer (Underlying Principle)"
+    ],
+    "new_contribution": "Develops a **general framework** to prove **amortized** lower bounds for dynamic problems, matching the magnitude of the best known _worst-case_ bounds for certain problems at the time.\n- **Dynamic Polynomial Evaluation:** Achieves an amortized update or query time of $\\Omega((\\log n / \\log\\log n)^2)$.\n- **Dynamic Online Matrix Vector Multiplication:** Achieves an amortized update time of $\\Omega((\\log n / \\log\\log n)^2)$ or query time of $\\Omega(n \\cdot (\\log n / \\log\\log n)^2)$.\n- **Impact:** For these problems, this result establishes that the benefit of amortization is negligible compared to the best worst-case algorithms, showing the inherent difficulty remains even when averaging costs.",
+    "dependencies": [
+      {
+        "technique": "Worst-Case Lower Bounds for Dynamic Problems",
+        "origin_paper": "Larsen (2012), Clifford et al. (2015), Weinstein and Yu (2016)",
+        "named_in": "Larsen, Clifford et al., Weinstein and Yu",
+        "how_used": "The paper adapts and generalizes the techniques used in these prior works (which established high worst-case bounds) into a formalism suitable for amortized analysis."
+      },
+      {
+        "technique": "Chronogram / Information Transfer",
+        "origin_paper": "Fredman and Saks",
+        "named_in": "Fredman and Saks",
+        "how_used": "This is the underlying principle used in the prior worst-case analysis that the new amortized framework builds upon and quantifies."
+      }
+    ],
+    "lower_bound": "**Dynamic Polynomial Evaluation:** $\\Omega((\\log n / \\log\\log n)^2)$ amortized update or query time.\n**Dynamic Online Matrix Vector Multiplication:** $\\Omega((\\log n / \\log\\log n)^2)$ amortized update time or a strongly related query time."
+  },
+  {
+    "title": "A Directed Isoperimetric Inequality with application to Bregman Near Neighbor Lower Bounds",
+    "authors": [
+      "Amirali Abdullah",
+      "Suresh Venkatasubramanian"
+    ],
+    "year": 2015,
+    "model": "Cell-Probe (Static, Non-Adaptive)",
+    "problem_studied": [
+      "Approximate Nearest Neighbor (ANN) Search for Bregman Divergences."
+    ],
+    "proof_techniques": [
+      "Directed Isoperimetric Inequality (New Combinatorial Tool)",
+      "Reduction from Hamming Cube to Bregman Cube",
+      "Information Transfer (Non-Adaptive Adaptation)"
+    ],
+    "new_contribution": "Introduces the **Directed Isoperimetric Inequality** to analyze the complexity of geometric problems under the highly asymmetric **Bregman divergence** measure.\n- Technique: This is a novel, directional variant of classical noise analysis. By proving a reduction from the symmetric Hamming cube to the asymmetric Bregman cube, the paper successfully transfers existing $L_1$ lower bound techniques to the new setting, accounting for the inherent asymmetry.\n- **Result:** Provides the first evidence that the complexity of Bregman ANN inherently depends on the measure's asymmetry constant, $\\mu$. The bounds successfully interpolate between known bounds for $L_1$ ANN and the Partial Match problem.",
+    "dependencies": [
+      {
+        "technique": "Cell-Probe Lower Bounds via Isoperimetric Inequalities (Metric Expansion)",
+        "origin_paper": "Pătraşcu and Viola (2010), Panigrahy et al. (2010)",
+        "named_in": "Pătraşcu and Viola",
+        "how_used": "The generalized method of establishing data structure lower bounds via isoperimetric-type inequalities is adapted into a novel _directed_ version to handle the asymmetry of the problem."
+      }
+    ],
+    "lower_bound": "**Bregman ANN (Non-Adaptive):** $\\Omega(d n^{1 + \\mu/(c \\cdot r)})$ space for non-adaptive $r$-probe data structures with $c$-approximation."
+  },
+  {
+    "title": "A lower bound on the complexity of approximate nearest-neighbor searching on the hamming cube",
+    "authors": [
+      "Amit Chakrabarti",
+      "Bernard Chazelle",
+      "Benjamin Gum",
+      "Alexey Lvov"
+    ],
+    "year": 1999,
+    "model": "Cell-Probe (Static, Deterministic)",
+    "problem_studied": [
+      "Approximate Nearest-Neighbor (ANN) Searching on the Hamming Cube."
+    ],
+    "proof_techniques": [
+      "Reduction to Asymmetric Communication Complexity",
+      "Round Elimination Lemma"
+    ],
+    "new_contribution": "Establishes an $\\Omega(\\log\\log d / \\log\\log\\log d)$ lower bound on the worst-case query time for the deterministic Approximate Nearest-Neighbor (ANN) problem in the cell probe model.\n- **Hardness Proof Strategy:** The proof relies on a sophisticated adversarial strategy in a communication game context that forces the number of communication rounds (which corresponds to cell probes) to be large. This established a major logarithmic complexity barrier for this problem.",
+    "dependencies": [
+      {
+        "technique": "Reduction to Asymmetric Communication Complexity",
+        "origin_paper": "Miltersen et al.",
+        "named_in": "Miltersen et al.",
+        "how_used": "The complexity model for the adversarial argument is rooted in the asymmetric communication framework."
+      },
+      {
+        "technique": "Round Elimination",
+        "origin_paper": "Miltersen et al.",
+        "named_in": "Miltersen et al.",
+        "how_used": "The adversarial strategy is essentially a constructive application of the round elimination principle to force many query rounds."
+      }
+    ],
+    "lower_bound": "**ANN on Hamming Cube (Deterministic):** $\\Omega(\\log\\log d / \\log\\log\\log d)$ worst-case query time."
+  },
+  {
+    "title": "A Cell Probe Lower Bound for the Predecessor Search Problem in PRAM",
+    "authors": [
+      "Peyman Afshani",
+      "Nodari Sitchinava"
+    ],
+    "year": 2025,
+    "model": "CRCW PRAM (Concurrent-Read, Concurrent-Write Parallel RAM) / Cell-Probe",
+    "problem_studied": [
+      "Static Predecessor Search on $l$-bit integers in a parallel computation model."
+    ],
+    "proof_techniques": [
+      "Probe Elimination (Parallel Adaptation)",
+      "Information Theory (Conditional Entropy Argument)"
+    ],
+    "new_contribution": "Presents the **first non-trivial lower bound** for the static **Predecessor Search** problem in any **PRAM model with concurrent read capabilities**.\n- **Methodology:** The proof adapts the deterministic **Probe Elimination technique** (from Pătraşcu and Thorup) to the parallel CRCW PRAM setting to account for multiple entangled memory accesses in the same time step.\n- **Result:** Demonstrates a fundamental limit on the achievable speedup using $K$ processors, showing that query time still requires $\\Omega(\\log_K \\log n)$ worst-case time under near-linear space.",
+    "dependencies": [
+      {
+        "technique": "Probe Elimination / Time-Space Trade-offs for Predecessor Search",
+        "origin_paper": "Pătraşcu and Thorup (2006)",
+        "named_in": "Pătraşcu and Thorup",
+        "how_used": "Provides the core sequential lower bound framework that this paper extends to the parallel domain."
+      },
+      {
+        "technique": "PRAM Upper Bounds",
+        "origin_paper": "Implied by prior PRAM work",
+        "named_in": "N/A",
+        "how_used": "The result is contrasted with existing PRAM upper bounds (like $O(\\log_K n)$ for CREW PRAM) to show the necessity of the time cost."
+      }
+    ],
+    "lower_bound": "**CRCW PRAM Predecessor Search:** $\\Omega(\\log_K \\log n)$ worst-case time under near-linear space."
+  },
+  {
+    "title": "A lower bound for finding predecessors in Yao's cell probe model",
+    "authors": [
+      "M. Ajtai"
+    ],
+    "year": 1988,
+    "model": "Cell-Probe (Static, Deterministic)",
+    "problem_studied": [
+      "Predecessor Search."
+    ],
+    "proof_techniques": [
+      "Recursive Reduction on the Number of Probes (Novel Proof Strategy)",
+      "Probabilistic Method"
+    ],
+    "new_contribution": "Provides the **first super-constant lower bound** for the static **Predecessor Search** problem, proving the optimality of Willard's $O(\\log\\log q)$ algorithm.\n- **Methodology:** The result is achieved via a novel proof technique based on **recursive reduction** on the number of probes, demonstrating an inherent information-theoretic bottleneck in representing the predecessors.",
+    "dependencies": [
+      {
+        "technique": "Predecessor Search Upper Bound",
+        "origin_paper": "Willard (1983)",
+        "named_in": "Willard",
+        "how_used": "The lower bound is cited as matching the upper bound achieved by Willard's algorithm."
+      },
+      {
+        "technique": "Cell-Probe Model",
+        "origin_paper": "Yao (1981)",
+        "named_in": "Yao",
+        "how_used": "The complexity is analyzed in the fundamental cell-probe model, independent of specific computations."
+      }
+    ],
+    "lower_bound": "**Predecessor Search:** $\\Omega(\\log\\log q)$ probes (where $q$ is the universe size)."
+  },
+  {
+    "title": "Cell-probe lower bounds from online communication complexity",
+    "authors": [
+      "Josh Alman",
+      "Joshua R. Wang",
+      "Huacheng Yu"
+    ],
+    "year": 2018,
+    "model": "Cell-Probe (Dynamic) / Online Communication Complexity (New Model)",
+    "problem_studied": [
+      "Dynamic Connectivity in Forests",
+      "Group Range Problem",
+      "Online Set Intersection."
+    ],
+    "proof_techniques": [
+      "Online Communication Complexity (New Model)",
+      "Reduction from Online Communication to Dynamic Data Structures"
+    ],
+    "new_contribution": "Introduces **Online Communication Complexity**, a new model with a more natural correspondence to dynamic data structures than classic models.\n- **Model Link:** The model presents input piecewise (like updates), preventing the \"batching trick\" that weakens lower bounds in traditional communication models.\n- **Result:** Proves a **tight $\\Omega(\\log n)$ cell-probe lower bound** for fully dynamic, amortized algorithms for **Dynamic Connectivity in Forests** and the **Group Range Problem**. This confirms that spending $o(\\log n)$ time per operation results in an exponentially small probability of correctness.",
+    "dependencies": [
+      {
+        "technique": "Dynamic Cell-Probe Lower Bounds (General)",
+        "origin_paper": "Fredman and Saks",
+        "named_in": "Fredman and Saks",
+        "how_used": "The work is contrasted with prior bounds (like the $\\Omega(\\log n)$ bounds) to show the utility of the new model for proving tight bounds."
+      }
+    ],
+    "lower_bound": "**Dynamic Connectivity in Forests / Group Range Problem:** $\\Omega(\\log n)$ amortized time per operation."
+  },
+  {
+    "title": "Dynamic Parameterized Problems and Algorithms",
+    "authors": [
+      "Josh Alman",
+      "Matthias Mnich",
+      "Virginia Vassilevska Williams"
+    ],
+    "year": 2020,
+    "model": "Word-RAM / Cell-Probe (Lower Bounds); Fixed-Parameter Tractability (FPT)",
+    "problem_studied": [
+      "Dynamic versions of NP-hard parameterized problems",
+      "including k-PATH",
+      "DIRECTED FEEDBACK VERTEX SET (FVS)",
+      "and VERTEX COVER."
+    ],
+    "proof_techniques": [
+      "Conditional Lower Bounds (LRO/RO Hypotheses)",
+      "Dynamic Kernelization (Upper Bound)",
+      "Unconditional Lower Bound (Separation)"
+    ],
+    "new_contribution": "Initiates the study of **Dynamic Parameterized Complexity**.\n- **Hardness:** Provides the **first conditional lower bounds** for dynamic parameterized problems, showing that **Directed k-PATH** and **Directed FVS** are likely _not_ in FPD (Fixed-Parameter Dynamic) by reducing them from conjectured-hard problems like **Layered Reachability Oracles (LRO)**.\n- **Unconditional Result:** Gives an **unconditional proof** in the cell-probe model that **Directed FVS** cannot be solved with an update time that is purely a function of the parameter $k$.",
+    "dependencies": [
+      {
+        "technique": "Conditional Lower Bounds Framework",
+        "origin_paper": "Abboud and V.V. Williams",
+        "named_in": "Abboud and V.V. Williams",
+        "how_used": "The entire conditional hardness framework is built on the conjectured difficulty of Reachability Oracles."
+      }
+    ],
+    "lower_bound": "**Union-Find (Worst-Case):** $\\Theta(\\log n / \\log \\log n)$ per operation.\n**Union-Find (Amortized):** $\\Theta(\\alpha(n))$ per operation."
+  },
+  {
+    "title": "Non-Adaptive Data Structure Bounds for Dynamic Predecessor",
+    "authors": [
+      "** Joseph Boninger",
+      "Joshua Brody",
+      "Owen Kephart"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Non-Adaptive Update)",
+    "problem_studied": [
+      "** Dynamic Predecessor Search."
+    ],
+    "proof_techniques": [
+      "Iterative Pigeonhole Principle + Encoding Argument (Novel Combination)",
+      "Memoryless Update Model (Contextual Barrier)"
+    ],
+    "new_contribution": "Provides the **first lower bounds for dynamic predecessor search** under the constraint of **non-adaptive updates**.\n- **Methodology:** The core technical contribution is a novel iterative argument that combines the **pigeonhole principle with an encoding argument** to show an information bottleneck. This technique is necessary because the non-adaptive update model is significantly weaker than fully adaptive structures, enabling stronger (polynomial) bounds in related problems.\n- **Result:** Demonstrates a complexity gap between fully adaptive and non-adaptive dynamic structures for this problem.",
+    "dependencies": [],
+    "lower_bound": "**Non-Adaptive Updates (General Case):** $\\max(t_q, t_u) = \\Omega((n \\log m) / (w \\log w))$ (for $n < w/2$).\n**Memoryless Updates:** $\\max(t_q, t_u) \\ge m/w$."
+  },
+  {
+    "title": "Coarse-Grained Complexity for Dynamic Algorithms",
+    "authors": [
+      "** Sayan Bhattacharya",
+      "Danupon Nanongkai",
+      "Thatchaphol Saranurak"
+    ],
+    "year": null,
+    "model": "** Word RAM / Cell-Probe (Coarse-Grained Reductions)",
+    "problem_studied": [
+      "** Dynamic Orthogonal Vector (OV)",
+      "$k$-Edge Connectivity",
+      "Approximate Mincut",
+      "Subgraph Connectivity."
+    ],
+    "proof_techniques": [
+      "Semi-Direct Sum Theorem (New Framework)",
+      "Information Complexity (Lower Bound Tool)",
+      "Reduction to Asymmetric Communication Complexity"
+    ],
+    "new_contribution": "Introduces the **Semi-Direct Sum Theorem** as a new formal framework for proving randomized asymmetric communication lower bounds, particularly for functions structured as a disjunction (OR) over independent instances.\n- **Simplification:** Shows that to prove a strong lower bound for the combined problem, it suffices to prove a lower bound for a single component.\n- **Application:** Proves an information lower bound on the $l_{\\infty}$ ANN problem, confirming that the randomized complexity matches the best known deterministic result, thus proving **randomization does not help** in this setting.",
+    "dependencies": [],
+    "lower_bound": "**ANN in $l_{\\infty}$ (Randomized):** Proves the optimality of the existing space/approximation trade-off for decision trees and constant-probe cell-probe data structures, demonstrating that randomization provides no asymptotic speedup."
+  },
+  {
+    "title": "An Optimal Randomized Cell Probe Lower Bound for Approximate Nearest Neighbor Searching",
+    "authors": [
+      "** Amit Chakrabarti",
+      "Oded Regev"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Randomized, Two-Sided Error)",
+    "problem_studied": [
+      "** Approximate Nearest Neighbor (ANN) Search on the Hamming Cube."
+    ],
+    "proof_techniques": [
+      "Round Elimination Lemma (Information-Theoretic Adaptation)",
+      "Reduction from Cell-Probe to Asymmetric Communication Complexity",
+      "Adversary Argument / Communication Game"
+    ],
+    "new_contribution": "Provides the **first optimal randomized cell-probe lower bound** for Approximate Nearest Neighbor (ANN) search on the Hamming cube, closing a major open problem by matching known upper bounds.\n- **Methodology:** The proof employs a powerful adaptation of the **Round Elimination Lemma** using information theory to effectively analyze randomized, multi-round communication protocols. This established a robust separation between the approximate and exact versions of the problem.",
+    "dependencies": [],
+    "lower_bound": "**ANN on Hamming Cube (Randomized):** $\\Omega(\\log\\log d / \\log\\log\\log d)$ worst-case query time for polynomial space data structures (where $d$ is the dimension)."
+  },
+  {
+    "title": "Tight cell probe bounds for succinct Boolean matrix-vector multiplication",
+    "authors": [
+      "** Diptarka Chakraborty",
+      "Lior Kamma",
+      "Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Succinct)",
+    "problem_studied": [
+      "** Succinct Boolean Matrix-Vector Multiplication (BMV)."
+    ],
+    "proof_techniques": [
+      "Information Transfer (Encoding Argument Refinement)",
+      "Succinct Data Structure Lower Bound Framework"
+    ],
+    "new_contribution": "Essentially settles the **cell-probe complexity of succinct Boolean Matrix-Vector Multiplication** by presenting a new algorithm and a matching lower bound.\n- **Upper Bound:** Achieves $O(n^{3/2})$ query time using $O(n^{3/2})$ bits of auxiliary space, an improvement over prior work.\n- **Lower Bound:** Achieves a near-tight lower bound of $\\Omega(n^3)$ on the time-redundancy product ($t \\cdot r$), significantly strengthening the standard $\\Omega(n)$ bound for succinct problems.\n- **Methodology:** The proof develops a novel **encoding argument** that strengthens the standard Information Transfer framework specifically for succinct Boolean problems, achieving a polynomial lower bound magnitude for this complexity measure.",
+    "dependencies": [],
+    "lower_bound": "**Succinct BMV:** $t \\cdot r = \\Omega(n^3)$ for redundancy $r$ between $n$ and $n^2/4$.\n**Dense Matrix BMV:** $t = \\Omega(n^2)$ for redundancy $r \\le n$."
+  },
+  {
+    "title": "Linear-Space Data Structures for Range Mode Query in Arrays",
+    "authors": [
+      "** Timothy M. Chan",
+      "Stephane Durocher",
+      "Kasper Green Larsen",
+      "Jason Morrison",
+      "Bryan T. Wilkinson"
+    ],
+    "year": null,
+    "model": "** Word RAM (Upper Bound); Conditional Lower Bounds (MM Conjecture)",
+    "problem_studied": [
+      "** Static and Dynamic Range Mode Query in Arrays."
+    ],
+    "proof_techniques": [
+      "Frequency-based Element Partitioning (Algorithmic)",
+      "Reduction from Boolean Matrix Multiplication (Conditional Lower Bound)",
+      "Reduction from Multiphase Problem (Conditional Lower Bound)"
+    ],
+    "new_contribution": "Provides the best known **linear-space data structure** for the Range Mode problem with query time $O(\\sqrt{n/\\log n})$, improving a prior $\\Theta(\\sqrt{n} \\log\\log n)$ bound.\n- **Conditional Hardness:** Establishes the **first strong conditional lower bounds** for Range Mode, showing that obtaining a query time significantly below $\\sqrt{n}$ would violate the hardness assumption of **Boolean Matrix Multiplication (MM)** or **Multiphase Problem**.",
+    "dependencies": [],
+    "lower_bound": "**Conditional on Matrix Multiplication ($\\Omega$):** Requires either $\\Omega(n^{\\Omega/2})$ preprocessing or $\\Omega(n^{\\Omega/2 - 1})$ query time for the static case."
+  },
+  {
+    "title": "Simulation beats richness: new data-structure lower bounds",
+    "authors": [
+      "** Arkadev Chattopadhyay",
+      "Michal Koucký",
+      "Bruno Loff",
+      "Sagnik Mukhopadhyay"
+    ],
+    "year": null,
+    "model": "** Cell-Probe / Asymmetric Communication Complexity",
+    "problem_studied": [
+      "** Vector-Matrix-Vector product (VMV)",
+      "Orthogonal Vector Counting (OVC)",
+      "Orthogonal Gap-Majority (OGMaj)."
+    ],
+    "proof_techniques": [
+      "Asymmetric Simulation/Lifting Theorem (New Technique)",
+      "Reduction from Communication Complexity",
+      "Parity Decision-Tree (PDT) Complexity"
+    ],
+    "new_contribution": "Develops a novel and powerful **Asymmetric Simulation Theorem (or Lifting Theorem)** which is the first to work in the asymmetric communication setting.\n- **Hardness:** This technique is proved to be **stronger than the classic Richness Method** by constructing problems where Richness fails to yield a strong lower bound.\n- **Result:** Yields the **first strong randomized lower bounds** for the **VMV and OVC** problems and demonstrates a separation from the Richness Method for deterministic bounds.",
+    "dependencies": [],
+    "lower_bound": "**Randomized VMV/OVC (General Trade-off):** Probe count $t \\ge \\Omega(n/\\log(s \\cdot w))$ (where $s$ is space, $w$ is word size)."
+  },
+  {
+    "title": "Adapt or die: Polynomial lower bounds for non-adaptive dynamic data structures",
+    "authors": [
+      "** Joshua Brody",
+      "Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Non-Adaptive)",
+    "problem_studied": [
+      "** Indexing Problem",
+      "Set Disjointness Problem",
+      "Dynamic Graph Reachability",
+      "Range Mode."
+    ],
+    "proof_techniques": [
+      "Encoding Argument (General)",
+      "Reduction from Communication Complexity (Set Disjointness)",
+      "Multiphase Problem Framework (Context)"
+    ],
+    "new_contribution": "Demonstrates that restricting dynamic data structures to be **non-adaptive** allows for the proof of **polynomial cell-probe lower bounds**, effectively breaking the long-standing polylogarithmic barrier that holds for fully adaptive structures.\n- **Methodology:** Formalizes different notions of non-adaptivity and uses encoding arguments and reductions from problems like Set Disjointness to prove polynomial trade-offs.\n- **Connection:** Unveils a link between non-adaptive data structures and the wire complexity of low-depth circuits.",
+    "dependencies": [],
+    "lower_bound": "**Indexing Problem (Non-Adaptive Query):** $t_q = \\Omega(n/w)$ or $t_u = \\Omega(k/w)$.\n**Set Disjointness (Memoryless Update):** $t_q = \\Omega(n/w)$."
+  },
+  {
+    "title": "Upper and Lower Bounds on the Power of Advice",
+    "authors": [
+      "** Arkadev Chattopadhyay",
+      "Jeff Edmonds",
+      "Faith Ellen",
+      "Toniann Pitassi"
+    ],
+    "year": null,
+    "model": "** Communication Complexity (AB Model with Advice)",
+    "problem_studied": [
+      "** Pătraşcu’s communication model for dynamic data structure lower bounds."
+    ],
+    "proof_techniques": [
+      "Formal Analysis of Asymmetric Communication with Advice",
+      "Compression Lemma (New Tool)",
+      "Min-Max Principle / Direct Product Theorems (Underlying Theory)"
+    ],
+    "new_contribution": "Provides a formal analysis of Pătraşcu's AB communication model (where one player gets private advice) and shows that **advice can cause exponential complexity reductions** for certain problems. This refutes Pătraşcu's original conjecture that hard problems remain hard in this model.\n- **Complexity Separation:** Demonstrates that the randomized and deterministic complexities of problems in the AB model differ by no more than a logarithmic factor.\n- **Result:** This clarified the limitations of the AB model for proving the desired super-polylogarithmic dynamic data structure lower bounds.",
+    "dependencies": [],
+    "lower_bound": "A strong lower bound is implied on the query/update time trade-off for dynamic data structures with **non-adaptive query algorithms**."
+  },
+  {
+    "title": "Lower Bounds for Online Integer Multiplication and Convolution in the Cell-Probe Model",
+    "authors": [
+      "** Raphaël Clifford",
+      "Markus Jalsenius"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Online/Streaming)",
+    "problem_studied": [
+      "** Online Integer Multiplication",
+      "Online Convolution."
+    ],
+    "proof_techniques": [
+      "Information Transfer Method",
+      "Probabilistic Method / Hard Input Distribution"
+    ],
+    "new_contribution": "Provides lower bounds for the time complexity of the **Online Integer Multiplication** and **Online Convolution** problems in the cell-probe model, independent of the word size $w$.\n- **Relevance:** This is one of the earliest results addressing the time complexity of streaming algorithms in a purely combinatorial model, showing that basic linear algebra and signal processing functions remain hard even when computation is free.",
+    "dependencies": [],
+    "lower_bound": "**Online Integer Multiplication/Convolution:** Specific time-space trade-offs were established (quantitative bounds depend on parameters $n$, $w$, and $m$)."
+  },
+  {
+    "title": "Tight Cell-Probe Bounds for Online Hamming Distance Computation",
+    "authors": [
+      "** Raphaël Clifford",
+      "Markus Jalsenius",
+      "Benjamin Sach"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Online/Streaming)",
+    "problem_studied": [
+      "** Online Hamming Distance Computation."
+    ],
+    "proof_techniques": [
+      "Lop-Sided Information Transfer (New Adaptation)",
+      "Asymmetric Input Distribution / Encoding Scheme"
+    ],
+    "new_contribution": "Provides the first non-trivial cell-probe lower bounds for fundamental dynamic string problems like **Online Edit Distance** and **LCS** for small alphabets (bit streams).\n- **Methodology:** Achieves the result by using a **new encoding scheme** and adapting the Information Transfer technique into a **\"lop-sided\" variant**, necessary to handle the specific constraints of streaming computation and constant-sized alphabets.\n- **Separation:** The paper contrasts its lower bound with an upper bound, highlighting an exponential gap between cell-probe and RAM complexities for online edit distance.",
+    "dependencies": [],
+    "lower_bound": "**Online Edit Distance / LCS ($w=1$):** $\\Omega(\\log^2 n / \\log\\log n)$ per output."
+  },
+  {
+    "title": "A little advice can be very helpful",
+    "authors": [
+      "** Arkadev Chattopadhyay",
+      "Jeff Edmonds",
+      "Faith Ellen",
+      "Toniann Pitassi"
+    ],
+    "year": null,
+    "model": "** Communication Complexity (AB Model with Advice)",
+    "problem_studied": [
+      "** Pătraşcu’s communication model for dynamic data structure lower bounds."
+    ],
+    "proof_techniques": [
+      "Formal Analysis of Asymmetric Communication with Advice",
+      "Min-Max Principle / Direct Product Theorems (Underlying Theory)"
+    ],
+    "new_contribution": "Provides a formal analysis of Pătraşcu's AB communication model (where one player gets private advice) and shows that **advice can cause exponential complexity reductions** for certain problems. This result formally **refutes Pătraşcu's conjecture** that hard problems remain hard in this model.\n- **Separation:** Demonstrates that the randomized and deterministic complexities of problems in the AB model differ by no more than a logarithmic factor.",
+    "dependencies": [],
+    "lower_bound": "**Communication Complexity (Refutation):** Shows deterministic protocols can be exponentially smaller than randomized protocols with a small amount of advice."
+  },
+  {
+    "title": "The cell probe complexity of dynamic data structures",
+    "authors": [
+      "** M. Fredman",
+      "M. Saks"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Dynamic List Representation",
+      "Subset Rank",
+      "Partial Sums",
+      "Set Union."
+    ],
+    "proof_techniques": [
+      "Chronogram Method (Time Stamps)",
+      "Adversary Argument",
+      "Amortization Argument"
+    ],
+    "new_contribution": "A **seminal paper** that formally introduced the **Cell-Probe Model** as a general, unrestrictive complexity model for proving lower bounds on dynamic data structures.\n- **The Technique:** Introduced the highly influential **Chronogram Method** (or time-stamp argument), which tracks the last modification time of memory cells to prove amortized and worst-case lower bounds.\n- **Result:** Established the long-standing initial lower bounds of $\\Omega(\\log n / \\log\\log n)$ for core dynamic problems like List Representation and Subset Rank. It also affirmed Tarjan's $\\Omega(m\\alpha(m, n))$ conjecture for Set Union in the cell-probe model.",
+    "dependencies": [],
+    "lower_bound": "**List Representation / Subset Rank:** $\\Omega(\\log n / \\log\\log n)$ amortized time per operation.\n**Set Union (Union-Find, $b=\\log n$):** $\\Omega(m\\alpha(m, n))$ total time for $m$ finds and $n-1$ unions."
+  },
+  {
+    "title": "Static data structure lower bounds imply rigidity",
+    "authors": [
+      "** Zeev Dvir",
+      "Alexander Golovnev",
+      "Omri Weinstein"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Linear/Group Model), Circuit Complexity",
+    "problem_studied": [
+      "** Connection between static data structure lower bounds and matrix rigidity."
+    ],
+    "proof_techniques": [
+      "Reduction using Locally Decodable Codes (LDCs)",
+      "Geometric Interpretation (Inner/Outer Dimensions) (Context)"
+    ],
+    "new_contribution": "Establishes a rigorous **connection** showing that sufficiently strong lower bounds ($\\omega(\\log^2 n)$) for static linear data structures in the cell-probe model **imply new, semi-explicit bounds on matrix rigidity**.\n- **Impact:** This provides a new avenue of attack against the difficult problem of constructing rigid matrices, which is a major long-standing open question in complexity theory related to proving circuit lower bounds.",
+    "dependencies": [],
+    "lower_bound": "**Conditional:** A query time $t \\ge \\omega(\\log^2 n)$ for linear data structures against near-linear space implies semi-explicit rigid matrix constructions with improved parameters."
+  },
+  {
+    "title": "The cell probe complexity of succinct data structures",
+    "authors": [
+      "** Anna Gál",
+      "Peter Bro Miltersen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Succinct)",
+    "problem_studied": [
+      "** Succinct representations for Polynomial Evaluation",
+      "Prefix Sum",
+      "Substring Search."
+    ],
+    "proof_techniques": [
+      "Information Transfer (via Coding Theory/Reed-Solomon Codes)",
+      "Sunflower Lemma (Combinatorial Argument)",
+      "Reduction from Communication Complexity"
+    ],
+    "new_contribution": "Proves strong lower bounds for **succinct data structures** (where redundancy $r$ is much smaller than input size $n$).\n- **Core Technique:** Introduces a novel approach using **coding-theoretic properties** (specifically the list-decoding barrier of Reed-Solomon codes) to prove information-theoretic lower bounds against query time $t$ for low redundancy $r$.\n- **Result:** For polynomial evaluation, proves a redundancy-query time trade-off: $(r+1)t \\ge \\Omega(n/\\log n)$, showing that for very low redundancy, the query must inspect nearly the entire structure.",
+    "dependencies": [],
+    "lower_bound": "**Polynomial Evaluation (Succinct):** $(r+1)t \\ge \\Omega(n/\\log n)$.\n**Systematic Prefix Sum:** $(r+1)t \\ge \\Omega(n)$."
+  },
+  {
+    "title": "Cell Probe Lower Bounds For Succinct Data Structures",
+    "authors": [
+      "** Alexander Golynski"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Deterministic, Succinct)",
+    "problem_studied": [
+      "** Succinct data structures for Substring Search",
+      "Permutation representation ($\\pi(i)$ and $\\pi^{-1}(i)$)",
+      "and Binary Matrix representation."
+    ],
+    "proof_techniques": [
+      "Information Theory (Encoding Argument)",
+      "Cell Elimination (Iterative Refinement)"
+    ],
+    "new_contribution": "Develops a **new general technique** for proving lower bounds specifically tailored for **succinct data structures** ($r \\ll n$) that aims to match the *lower order terms* of the space-time trade-off.\n- **Methodology:** The proof uses an iterative encoding/information argument called **Cell Elimination**. It argues that if the query time is low, the ability to \"eliminate\" required memory access must lead to a contradiction with the minimal space requirement.\n- **Result:** Provides the **first lower bound** for the problem of **substring search and retrieval**. It also achieves matching lower bounds for the lower-order term complexity of reciprocal operations like permutation inversion.",
+    "dependencies": [],
+    "lower_bound": "**Substring Search:** First non-trivial lower bound established.\n**Permutation Representation:** Lower bound established matching the lower-order term complexity."
+  },
+  {
+    "title": "Cell probe lower bounds and approximations for range mode",
+    "authors": [
+      "** M. Greve",
+      "A. G. Jørgensen",
+      "K. D. Larsen",
+      "J. Truelsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static)",
+    "problem_studied": [
+      "** Range Mode",
+      "Range $k$-Frequency",
+      "Approximate Range Mode."
+    ],
+    "proof_techniques": [
+      "Reduction from 2D Rectangle Stabbing",
+      "Reduction from 4-Sided 3D Orthogonal Range Emptiness"
+    ],
+    "new_contribution": "Presents the **first known lower bounds** for the **Range Mode** data structure problem and the **Range $k$-Frequency** problem.\n- **Hardness:** The lower bounds are established through a chain of **reductions** from known hard geometric problems (2D Rectangle Stabbing and 4-Sided 3D Orthogonal Range Emptiness), transferring the established complexity barrier of orthogonal range queries to the Range Mode problem.",
+    "dependencies": [],
+    "lower_bound": "**Range $k$-Frequency / Range Mode:** Lower bounds established via reduction to geometric hardness."
+  },
+  {
+    "title": "Towards Tight Lower Bounds for Range Reporting on the RAM",
+    "authors": [
+      "** Allan Grønlund",
+      "Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Word-RAM / Cell-Probe",
+    "problem_studied": [
+      "** Orthogonal Range Reporting; Lower bounds for the intermediate **Ball-Inheritance Problem (BIP)**."
+    ],
+    "proof_techniques": [
+      "Reduction from Range Reporting to Ball-Inheritance Problem (Context)",
+      "Cell-Probe Lower Bounds",
+      "Information Theory (Encoding/Contradiction Argument)"
+    ],
+    "new_contribution": "Provides **tight cell-probe lower bounds for the Ball-Inheritance Problem (BIP)**, a generic subproblem that encapsulated all prior algorithmic approaches for **Orthogonal Range Reporting**.\n- **Impact:** By proving BIP itself is tight across a large parameter range, this result effectively **rules out** any further progress for Range Reporting algorithms that rely on the BIP reduction, necessitating new high-level algorithmic ideas.",
+    "dependencies": [],
+    "lower_bound": "**Ball-Inheritance Problem:** Achieves a tight lower bound on the space-time trade-off for a large range of parameters."
+  },
+  {
+    "title": "New Unconditional Hardness Results for Dynamic and Online Problems",
+    "authors": [
+      "** Raphael Clifford",
+      "Allan Grønlund",
+      "Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Pătraşcu's Multiphase Problem",
+      "Online Matrix-Vector Multiplication."
+    ],
+    "proof_techniques": [
+      "Threshold Lower Bound (New Type of Argument)",
+      "Reduction from Blocked Lopsided Set Disjointness (Blocked-LSD)",
+      "Chronogram + Cell Sampling (Refined Combination)"
+    ],
+    "new_contribution": "Introduces a new type of **\"threshold\" lower bound**, which proves that a very fast query time necessitates an update time slow enough to compute a full look-up table.\n- **Result:** Achieves improved unconditional lower bounds for **Pătraşcu's Multiphase Problem** and matrix-vector multiplication, strengthening prior results and circumventing previous barriers in applying cell-sampling-based methods.",
+    "dependencies": [],
+    "lower_bound": "**Multiphase Problem (Threshold):** Very fast query time forces the update time to be exponentially large."
+  },
+  {
+    "title": "Static data structure lower bounds imply rigidity",
+    "authors": [
+      "** Zeev Dvir",
+      "Alexander Golovnev",
+      "Omri Weinstein"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Linear/Group Model), Circuit Complexity",
+    "problem_studied": [
+      "** Connection between static data structure lower bounds and matrix rigidity."
+    ],
+    "proof_techniques": [
+      "Reduction using Locally Decodable Codes (LDCs)",
+      "Geometric Interpretation (Inner/Outer Dimensions) (Context)"
+    ],
+    "new_contribution": "Establishes a rigorous **connection** showing that sufficiently strong lower bounds ($\\omega(\\log^2 n)$) for static linear data structures in the cell-probe model **imply new, semi-explicit bounds on matrix rigidity**.\n- **Impact:** This provides a new avenue of attack against the difficult problem of constructing rigid matrices, which is a major long-standing open question in complexity theory related to proving circuit lower bounds.",
+    "dependencies": [],
+    "lower_bound": "**Conditional:** A query time $t \\ge \\omega(\\log^2 n)$ for linear data structures against near-linear space implies semi-explicit rigid matrix constructions with improved parameters."
+  },
+  {
+    "title": "Cell-Probe Lower Bounds for Bit Stream Computation",
+    "authors": [
+      "** Raphaël Clifford",
+      "Markus Jalsenius",
+      "Benjamin Sach"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Online/Streaming)",
+    "problem_studied": [
+      "** Online $L_2$-rearrangement distance in a bit stream."
+    ],
+    "proof_techniques": [
+      "Refined Chronogram Method (Randomized Epochs)",
+      "Analysis of Cell Reads (vs. Writes)"
+    ],
+    "new_contribution": "Refines the foundational **Chronogram technique** by using a randomized construction of time epochs and focusing the analysis on **cell reads** instead of cell writes.\n- **Result:** This subtle improvement enables the proof of $\\Omega((\\log n / \\log\\log n)^2)$ lower bounds for dynamic connectivity and related problems in the **Bit-Probe Model** ($w=1$), breaking the barrier of the original logarithmic Chronogram bounds.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic Connectivity (Bit-Probe):** $\\Omega((\\log n / \\log\\log n)^2)$."
+  },
+  {
+    "title": "Stronger Cell Probe Lower Bounds via Local PRGs",
+    "authors": [
+      "** Oliver Korten",
+      "Toniann Pitassi",
+      "Russell Impagliazzo"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static)",
+    "problem_studied": [
+      "** Static Data Structure Lower Bounds",
+      "$\\text{NC}^0$ Range Avoidance."
+    ],
+    "proof_techniques": [
+      "Reduction from $\\text{NC}^0$ Cryptanalysis/Local PRGs (New Link)",
+      "Derandomizing Semirandom CSP Refutations",
+      "Kikuchi Matrix Method"
+    ],
+    "new_contribution": "Achieves a **quadratic improvement** to the best known **static data structure lower bounds**, breaking a long-standing barrier set by bounds dating back decades.\n- **Hardness Link:** Establishes a tight correspondence between static data structure hardness and the cryptanalysis of **Local Pseudo-Random Generators (PRGs)**.\n- **Result:** For explicit problems, proves a quadratically stronger lower bound of the form $S \\cdot N \\cdot t^2 \\cdot (\\log M)^{1/t} \\ge \\Omega(M^2)$ (or equivalent formulations).",
+    "dependencies": [],
+    "lower_bound": "$\\Omega\\left(S \\cdot N \\cdot t^2 \\cdot (\\log M)^{1/t}\\right)$ (quantitatively stronger than prior static bounds)."
+  },
+  {
+    "title": "Higher Cell Probe Lower Bounds for Evaluating Polynomials",
+    "authors": [
+      "** Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static and Dynamic, Randomized)",
+    "problem_studied": [
+      "** Static and Dynamic Polynomial Evaluation over a finite field."
+    ],
+    "proof_techniques": [
+      "Cell Sampling (Refined Static Technique)",
+      "Chronogram + Cell Sampling (Dynamic Combination)"
+    ],
+    "new_contribution": "Achieves the **highest static cell probe lower bound to date** at the time of publication, separating the linear and near-linear space regimes for the Polynomial Evaluation problem.\n- **Static Breakthrough:** Introduces a refinement of the **Cell Sampling** technique that proves a bound ($\\Omega(\\log |F|)$ for linear space) higher than what is possible via standard communication complexity, closing an old open problem.\n- **Dynamic Result:** Provides a strong dynamic lower bound by successfully combining the **Chronogram** epoch argument with **Cell Sampling**.",
+    "dependencies": [],
+    "lower_bound": "**Static:** $\\Omega(\\log |F| / \\log(S \\cdot w / (n \\cdot \\log |F|)))$ query time.\n**Dynamic:** $\\Omega(\\log |F| \\cdot \\log n / (\\log (w \\cdot t_u / \\log |F|) \\cdot \\log(w \\cdot t_u)))$ query time."
+  },
+  {
+    "title": "The cell probe complexity of dynamic range counting",
+    "authors": [
+      "** Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Dynamic Weighted Orthogonal Range Counting."
+    ],
+    "proof_techniques": [
+      "Chronogram + Cell Sampling (New Integration)",
+      "Information Transfer / Encoding Argument"
+    ],
+    "new_contribution": "Develops a novel technique that **breaks the $\\Omega(\\log n)$ barrier** for dynamic cell-probe lower bounds in a general setting, achieving a near-quadratic improvement over the previous record.\n- **Result:** Achieves the highest lower bound to date for any explicit problem at the time: $t_q = \\Omega((\\log n / \\log(w \\cdot t_u))^2)$.\n- **Methodology:** Integrates **Chronogram** (for dynamic structure) and **Cell Sampling** (from static literature) to force probes to reveal a large amount of information, leading to the quantitative boost over prior bounds.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic Range Counting:** $t_q = \\Omega((\\log n / \\log(w \\cdot t_u))^2)$."
+  },
+  {
+    "title": "Lower Bounds for Oblivious Near-Neighbor Search",
+    "authors": [
+      "** Kasper Green Larsen",
+      "Tal Malkin",
+      "Omri Weinstein",
+      "Kevin Yeo"
+    ],
+    "year": null,
+    "model": "** Oblivious Cell-Probe (Dynamic, Randomized)",
+    "problem_studied": [
+      "** Dynamic Approximate Near-Neighbor Search (ANN)."
+    ],
+    "proof_techniques": [
+      "Chronogram + Cell Sampling (Adapted for Obliviousness)",
+      "Information Theory (Reverse Pinsker Inequality)",
+      "Geometric Partitioning Trick"
+    ],
+    "new_contribution": "Provides the **first super-logarithmic unconditional lower bound** for **Oblivious Dynamic ANN**.\n- **Model:** The work is performed in the **Oblivious Cell-Probe Model**, where the sequence of memory accesses must be statistically independent of the input data.\n- Technique: Successfully adapts the powerful Chronogram and Cell Sampling methods to the oblivious setting. This required a **geometric partitioning trick** to handle ANN's local sensitivity and a new information-theoretic argument to manage information leakage from the memory access pattern.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(d \\cdot \\log n / (\\log \\log n)^2)$."
+  },
+  {
+    "title": "Yes, There is an Oblivious RAM Lower Bound!",
+    "authors": [
+      "** Kasper Green Larsen",
+      "Jesper Buus Nielsen"
+    ],
+    "year": null,
+    "model": "** Oblivious Cell-Probe (ORAM)",
+    "problem_studied": [
+      "** Oblivious RAM (ORAM) Bandwidth Overhead."
+    ],
+    "proof_techniques": [
+      "Information Transfer (Adapted for Obliviousness)",
+      "Entropy Argument / Computational Indistinguishability"
+    ],
+    "new_contribution": "Proves a **tight $\\Omega(\\log n)$ lower bound** on the amortized bandwidth overhead for Oblivious RAM (ORAM) in the general **online setting**.\n- **Strength:** This result is stronger than the original lower bound (Goldreich and Ostrovsky, 1996) because it holds without assumptions about the underlying model (like \"balls-in-bins\") and uses the **Oblivious Cell-Probe Model**.\n- **Methodology:** The proof adapts the **Information Transfer** method by using the ORAM's **computational indistinguishability** property to force a high memory cost that must hold for all operation sequences.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(\\log n)$ amortized bandwidth overhead."
+  },
+  {
+    "title": "Crossing the logarithmic barrier for dynamic Boolean data structure lower bounds",
+    "authors": [
+      "** Kasper Green Larsen",
+      "Omri Weinstein",
+      "Huacheng Yu"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Dynamic Boolean data structure problems",
+      "particularly 2D Range Parity (Range Counting over $\\mathbb{F}_2$)."
+    ],
+    "proof_techniques": [
+      "Weak Simulation via One-Way Communication (New Framework)",
+      "Cell Sampling (Algorithmic Angle)",
+      "Peak-to-Average Lemma (Chebyshev Polynomials)"
+    ],
+    "new_contribution": "Proves the **first super-logarithmic ($\\Omega(\\log^{1.5} n)$) lower bounds** for **dynamic *boolean*** (decision) data structure problems.\n- **Barrier Broken:** Overcame the requirement of prior techniques that needed queries to output many bits of information. This problem is hard because the query reveals only a single bit (parity).\n- **Methodology:** Introduces a new **Weak Simulation** method that uses a low-degree polynomial (Chebyshev) approach—the **Peak-to-Average Lemma**—to quantify the required complexity, even for low-entropy query outputs.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic 2D Range Parity:** $\\Omega(\\log^{1.5} n)$ on query time."
+  },
+  {
+    "title": "Optimal Non-Adaptive Cell Probe Dictionaries and Hashing",
+    "authors": [
+      "** Kasper Green Larsen",
+      "Rasmus Pagh",
+      "Giuseppe Persiano",
+      "Toniann Pitassi",
+      "Kevin Yeo",
+      "Or Zamir"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Non-Adaptive)",
+    "problem_studied": [
+      "** Static Dictionary Problem",
+      "Static Membership Problem."
+    ],
+    "proof_techniques": [
+      "Hall's Marriage Theorem (Upper Bound Context)",
+      "Reduction to Communication Complexity (Lower Bound)",
+      "Cell Sampling (Incompressibility) (Implied)"
+    ],
+    "new_contribution": "Provides **provably optimal upper and lower bounds** for the **non-adaptive** data structure model solving the **Dictionary/Membership problem**.\n- **Optimality:** The lower bound mathematically proves that their presented data structure (which generalizes a solution by Buhrman et al.) is optimal, establishing an inherent complexity gap between non-adaptive (multi-probe) and 1-round adaptive (constant-time) algorithms.",
+    "dependencies": [],
+    "lower_bound": "**Static Non-Adaptive Dictionary:** $t=\\Omega(\\log(u/n)/\\log(s/n))$ probes (tight)."
+  },
+  {
+    "title": "Super-Logarithmic Lower Bounds for Dynamic Graph Problems",
+    "authors": [
+      "** Kasper Green Larsen",
+      "Huacheng Yu"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Dynamic Reachability in directed acyclic graphs (DAGs) under edge insertions."
+    ],
+    "proof_techniques": [
+      "Chronogram-based Reduction to Communication Game",
+      "Handling Biased Queries (New Technical Tool)"
+    ],
+    "new_contribution": "Provides the **first super-logarithmic unconditional lower bound** ($\\Omega(\\log^{3/2} n)$) for a natural dynamic graph problem (**Dynamic DAG Reachability**).\n- **Hardness Barrier:** Achieves a factor greater than the long-standing logarithmic barrier for dynamic problems with boolean outputs.\n- **Methodology:** Adapts a chronogram-based framework to handle problems with **non-uniform (biased) query answers**, which was a major obstacle for graph reachability.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic DAG Reachability (Edge Insertions):** $t_q = \\Omega( (\\log^{3/2} n) / (\\log^2(t_u \\cdot w)) )$."
+  },
+  {
+    "title": "Higher Cell Probe Lower Bounds for Evaluating Polynomials (Thesis Overview)",
+    "authors": [
+      "** Kasper Green Larsen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static and Dynamic); Group Model; Pointer Machine",
+    "problem_studied": [
+      "** Polynomial Evaluation",
+      "Dynamic Range Counting",
+      "Range Searching (Halfspace",
+      "Orthogonal)",
+      "Dynamic Group Model problems."
+    ],
+    "proof_techniques": [
+      "Techniques from Local Pseudo-Random Generators (PRGs)",
+      "Semirandom CSP Refutation"
+    ],
+    "new_contribution": "Achieves a **quadratic improvement** to the best known **static data structure lower bounds**, breaking a long-standing barrier set by Siegel (1989).\n- **Hardness Link:** Establishes a tight correspondence between static data structure hardness and the cryptanalysis of **Local Pseudo-Random Generators (PRGs)**.\n- **Result:** For explicit problems, proves a quadratically stronger lower bound.",
+    "dependencies": [],
+    "lower_bound": "Quantitatively stronger lower bounds on the space-time product for static problems."
+  },
+  {
+    "title": "Tight Cell-Probe Lower Bounds for Dynamic Succinct Dictionaries",
+    "authors": [
+      "** Tianxiao Li",
+      "Jingxun Liang",
+      "Huacheng Yu",
+      "Renfei Zhou"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Succinct)",
+    "problem_studied": [
+      "** Dynamic Succinct Dictionaries (key-only and key-value variants)."
+    ],
+    "proof_techniques": [
+      "Information Transfer Tree Argument (Space-Time Adaptation)",
+      "Communication Game (Outer Game / Information-Theoretic Contradiction)"
+    ],
+    "new_contribution": "Proves a **matching cell-probe lower bound** for the time-space trade-off achieved by the state-of-the-art succinct dictionary (Bender et al.), showing it is **optimal**.\n- **Methodology:** Introduces a **novel argument to the Information Transfer Tree framework** that explicitly links time complexity ($t$) to **space constraints (redundancy $R$)**.\n- **Result:** Achieves the **first cell-probe lower bound on the trade-off between space and update time** for general data structures, demonstrating that update time is bounded even when query time is unconstrained.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic Succinct Dictionary:** Expected operational time $\\Omega(k)$ for redundancy $R=O(n\\log^{(k)}n)$.\n**Dynamic Key-Value Dictionary (Update-Only):** Expected update time $\\Omega(k)$ regardless of query time."
+  },
+  {
+    "title": "Lower Bounds on Non-Adaptive Data Structures Maintaining Sets of Numbers, from Sunflowers",
+    "authors": [
+      "** Sivaramakrishnan Natarajan Ramamoorthy",
+      "Anup Rao"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Non-Adaptive)",
+    "problem_studied": [
+      "** Dynamic Median",
+      "Dynamic Minimum",
+      "Dynamic Predecessor Search."
+    ],
+    "proof_techniques": [
+      "Sunflower Lemma (Combinatorial Tool)",
+      "Information-Transfer/Encoding Argument"
+    ],
+    "new_contribution": "Provides the **first cell-probe lower bounds** for **Dynamic Median** and **Dynamic Minimum** when restricted to **non-adaptive data structures**.\n- **Methodology:** The proof leverages the **Sunflower Lemma** to analyze the memory access pattern. The non-adaptive constraint forces memory accesses to form a large \"sunflower,\" whose small central core ($\\text{core}$) must contain enough information to resolve a large number of queries, leading to a contradiction if the total storage capacity ($w \\cdot |\\text{core}|$) is too small.",
+    "dependencies": [],
+    "lower_bound": "**Non-Adaptive Predecessor Search:** $t_{pred} > \\Omega(\\log n / (\\log \\log n + \\log w))$ or insertion time must be polynomial in $n$."
+  },
+  {
+    "title": "A strong lower bound for approximate nearest neighbor searching",
+    "authors": [
+      "** Ding Liu"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Deterministic)",
+    "problem_studied": [
+      "** Approximate Nearest Neighbor (ANN) Searching."
+    ],
+    "proof_techniques": [
+      "Combinatorial Adversary Construction",
+      "Communication Complexity (Implicit)"
+    ],
+    "new_contribution": "Provides a significant improvement to the deterministic lower bound for Approximate Nearest Neighbor (ANN) searching against polynomial space data structures.\n- **Result:** Achieves an $d^{1-o(1)}$ lower bound on the query time, an **exponential leap** from the prior polylogarithmic bounds, via a substantially simpler proof.",
+    "dependencies": [],
+    "lower_bound": "**ANN (Deterministic, Polynomial Space):** $\\Omega(d^{1-o(1)})$ query time."
+  },
+  {
+    "title": "Randomized Approximate Nearest Neighbor Search with Limited Adaptivity",
+    "authors": [
+      "** Mingmou Liu",
+      "Xiaoyin Pan",
+      "Yitong Yin"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Randomized, $k$-Round Adaptive)",
+    "problem_studied": [
+      "** Approximate Nearest Neighbor (ANN) Search in $d$-dimensional Hamming space with limited adaptivity."
+    ],
+    "proof_techniques": [
+      "Reduction to Longest Prefix Match (LPM)",
+      "Round Elimination in Communication Complexity"
+    ],
+    "new_contribution": "Studies the complexity of ANN in a new model where memory accesses are limited to **$k$ rounds of parallel accesses** (limited adaptivity).\n- **Result:** Provides a nearly tight lower bound of $\\Omega((\\log d)^{1/k})$ probes. This shows their new algorithms are asymptotically optimal for any constant number of rounds $k$, demonstrating the fundamental trade-off between communication rounds and total probe count for ANN.",
+    "dependencies": [],
+    "lower_bound": "**$k$-Round Adaptive ANN:** $\\Omega((\\log d)^{1/k})$ cell-probes."
+  },
+  {
+    "title": "Cell probe complexity - a survey",
+    "authors": [
+      "** Peter Bro Miltersen"
+    ],
+    "year": null,
+    "model": "** Cell-Probe Model",
+    "problem_studied": [
+      "** Survey of static and dynamic data structure problems (membership",
+      "predecessor",
+      "rank",
+      "dynamic connectivity",
+      "etc.)."
+    ],
+    "proof_techniques": [
+      "Extremal Combinatorics (e.g., Sunflower Lemma)",
+      "Communication Complexity",
+      "Chronogram Method",
+      "Fredman's 'which-side' technique"
+    ],
+    "new_contribution": "A classic survey that **synthesizes and categorizes** the established techniques for proving lower bounds in the cell-probe model, providing a unified overview of the field up to that point. It does not introduce new technical results but serves as a historical and conceptual resource.",
+    "dependencies": [],
+    "lower_bound": "Reports many bounds; for the introductory example ('Were-you-last?' game), shows a lower bound of $\\Omega(\\log m / \\log \\log m)$."
+  },
+  {
+    "title": "On data structures and asymmetric communication complexity",
+    "authors": [
+      "** Peter Bro Miltersen",
+      "Noam Nisan",
+      "Shmuel Safra",
+      "Avi Wigderson"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static) / Asymmetric Communication Complexity",
+    "problem_studied": [
+      "** General Static Data Structure Problems."
+    ],
+    "proof_techniques": [
+      "Reduction from Cell-Probe to Asymmetric Communication Complexity",
+      "Richness Lemma (Rectangle Method)",
+      "Round Elimination Lemma"
+    ],
+    "new_contribution": "A **seminal paper** that **established the modern formal framework** for proving lower bounds on static data structures.\n- **Model Link:** Explicitly links a cell-probing scheme to an **asymmetric communication protocol**.\n- **Techniques:** Introduced the highly influential **Richness Lemma** and the **Round Elimination Lemma** for analyzing communication matrices, which are foundational tools for all subsequent static cell-probe lower bounds.",
+    "dependencies": [],
+    "lower_bound": "General trade-offs derived by relating the time-space product to the bounds on the size of monochromatic rectangles in the communication matrix."
+  },
+  {
+    "title": "The bit probe complexity measure revisited",
+    "authors": [
+      "** Peter Bro Miltersen"
+    ],
+    "year": null,
+    "model": "** Bit-Probe (Cell-Probe with $w=1$)",
+    "problem_studied": [
+      "** General static data structure problems."
+    ],
+    "proof_techniques": [
+      "Reduction from Communication Complexity",
+      "Rank Lower Bound on Communication Matrix"
+    ],
+    "new_contribution": "Formalizes a generic **reduction from two-way communication complexity lower bounds to bit-probe lower bounds**.\n- **Result:** Provides a formal inequality showing that the bit-probe complexity $C^b(f)$ is lower bounded by the two-way communication complexity $C_2(f)$ scaled by the word size $b$.",
+    "dependencies": [],
+    "lower_bound": "$C^b(f) \\ge C_2(f) / (\\lfloor\\log b\\rfloor + 1)$."
+  },
+  {
+    "title": "Equivalence of Systematic Linear Data Structures and Matrix Rigidity",
+    "authors": [
+      "** Sivaramakrishnan Natarajan Ramamoorthy",
+      "Cyrus Rashtchian"
+    ],
+    "year": null,
+    "model": "** Systematic Linear Model, Cell-Probe",
+    "problem_studied": [
+      "** Inner Product",
+      "Vector-Matrix-Vector product."
+    ],
+    "proof_techniques": [
+      "Direct Equivalence Proof (Data Structures $\\leftrightarrow$ Rigidity)",
+      "Cell Sampling (Used for Cell-Probe Bound)"
+    ],
+    "new_contribution": "Establishes a **direct, two-way equivalence** between the hardness of query problems in the **systematic linear data structure model** and the **rigidity of the query matrix**.\n- **Impact:** This provides a new, constructive path to constructing explicit rigid matrices, and confirms that strong data structure lower bounds in this model would lead to progress on a major complexity question.\n- **Result:** Provides an improved cell-probe lower bound for the vector-matrix-vector problem in the high-error regime.",
+    "dependencies": [],
+    "lower_bound": "**Vector-Matrix-Vector (Cell-Probe):** $t = \\Omega(\\sqrt{n})$ in the linear space regime for the $uMv$ problem."
+  },
+  {
+    "title": "(Worst-Case) Optimal Adaptive Dynamic Bitvectors",
+    "authors": [
+      "** Gonzalo Navarro"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Adaptive)",
+    "problem_studied": [
+      "** Adaptive Dynamic Bitvectors (supporting fast rank/select and updates)."
+    ],
+    "proof_techniques": [
+      "Reduction from Lopsided Set Disjointness (LSD) (Unification Primitive)",
+      "Direct Sum Communication Game (Context)"
+    ],
+    "new_contribution": "A landmark paper that demonstrated that a large fraction of known static and dynamic cell-probe lower bounds **can be derived by reduction from a single communication complexity problem: Lopsided Set Disjointness (LSD)**.\n- **Impact:** This unified existing results, simplified proofs, and yielded new lower bounds for problems like reachability oracles and 4D range reporting, confirming LSD as a universal hard problem for data structures.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(\\log n / \\log \\log n)$ for 4D range reporting."
+  },
+  {
+    "title": "Tight Bounds for the Partial-Sums Problem",
+    "authors": [
+      "** M. Pătraşcu",
+      "E. D. Demaine"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Dynamic Partial Sums Problem."
+    ],
+    "proof_techniques": [
+      "Information Transfer (Chronogram refinement)",
+      "Kolmogorov Complexity (Formal Argument)",
+      "Tree Decomposition of Time (Framework)"
+    ],
+    "new_contribution": "Develops a general framework for proving cell-probe lower bounds on dynamic problems by rigorously applying **Kolmogorov Complexity** to measure the minimum **\"information transfer\"** required between different time intervals (epochs).\n- **Methodology:** The work refines the Chronogram method by analyzing the total amount of information that must be communicated across partitions of the operation timeline, leading to tight bounds for the Partial Sums problem.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic Partial Sums:** $\\Omega(1 + \\log n / \\log(b/\\delta))$ expected time per operation."
+  },
+  {
+    "title": "A Geometric Approach to Lower Bounds for Approximate Near-Neighbor Search and Partial Match",
+    "authors": [
+      "** Rina Panigrahy",
+      "Kunal Talwar",
+      "Udi Wieder"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Randomized)",
+    "problem_studied": [
+      "** Approximate Near-Neighbor (ANN) Search on the Boolean Hypercube",
+      "Partial Match Problem."
+    ],
+    "proof_techniques": [
+      "Geometric Argument (Isoperimetric Inequalities)",
+      "Cell Sampling / Incompressibility (Novel Application)",
+      "Reduction to Asymmetric Communication Complexity (Context)"
+    ],
+    "new_contribution": "Introduces a powerful **geometric approach** to prove static data structure lower bounds, relying on properties of the underlying metric space.\n- Technique: Formalizes an argument using **Isoperimetric Inequalities** (Metric Expansion) combined with a novel application of the **Cell Sampling** paradigm.\n- **Result:** Provides the **first super-logarithmic unconditional lower bound** ($\\Omega(\\log n / \\log\\log n)$) for ANN searching against general data structures (for near-linear space), significantly improving prior communication complexity bounds.",
+    "dependencies": [],
+    "lower_bound": "**ANN (Near-Linear Space):** $\\Omega(\\log n / \\log\\log n)$ query time for constant approximation.\n**Partial Match:** Space $S \\ge n^{1 + \\Omega(1/t)}$ for $t$ probes."
+  },
+  {
+    "title": "Lower Bounds on Near Neighbor Search via Metric Expansion",
+    "authors": [
+      "** Rina Panigrahy",
+      "Kunal Talwar",
+      "Udi Wieder"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static and Dynamic)",
+    "problem_studied": [
+      "** Approximate Nearest Neighbor Search (ANN)."
+    ],
+    "proof_techniques": [
+      "Metric Expansion / Robust Expansion (Unifying Framework)",
+      "Cell Sampling / Path Sampling",
+      "Reduction to Communication Complexity (Unification)"
+    ],
+    "new_contribution": "Provides a unified framework that reduces proving cell-probe lower bounds for ANN to calculating **graph expansion parameters** in the associated metric space graph.\n- **Unification:** This framework formally unifies existing geometric arguments with communication complexity arguments.\n- **Robustness:** Introduces the concept of **Robust Expansion** to handle randomized algorithms, ensuring that the lower bound holds despite probabilistic uncertainty.",
+    "dependencies": [],
+    "lower_bound": "**ANN (Deterministic Trade-off):** Lower bounds tied directly to the graph's vertex expansion ($\\Phi_v$), e.g., $(S \\cdot t / n)^t > \\Phi_v$."
+  },
+  {
+    "title": "Lower Bounds for Encrypted Multi-Maps and Searchable Encryption in the Leakage Cell Probe Model",
+    "authors": [
+      "** Sarvar Patel",
+      "Giuseppe Persiano",
+      "Kevin Yeo"
+    ],
+    "year": null,
+    "model": "** Leakage Cell-Probe Model (Cryptographic)",
+    "problem_studied": [
+      "** Encrypted Multi-Maps (EMMs)",
+      "Searchable Encryption."
+    ],
+    "proof_techniques": [
+      "Information Transfer (Adapted for Leakage)",
+      "Adversary Argument (Leveraging Leakage for Indistinguishability)"
+    ],
+    "new_contribution": "Provides the first lower bounds for **Encrypted Multi-Maps (EMMs)** and **Searchable Encryption** in a model designed to capture information leakage.\n- **Model:** The **Leakage Cell-Probe Model** explicitly charges costs based on the information revealed by the memory access pattern, going beyond standard time/space metrics.\n- **Result:** Establishes necessary trade-offs between leakage, query time, and space for these cryptographic primitives.",
+    "dependencies": [],
+    "lower_bound": "**EMM/Searchable Encryption (Trade-offs):** Lower bounds established on the relationship between leakage, query time, and space."
+  },
+  {
+    "title": "Logarithmic Lower Bounds in the Cell-Probe Model",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Erik D. Demaine"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static and Dynamic)",
+    "problem_studied": [
+      "** Unification of lower bounds via Lopsided Set Disjointness (LSD); examples include Dynamic Connectivity",
+      "4D Range Reporting",
+      "Partial Match",
+      "Reachability Oracles."
+    ],
+    "proof_techniques": [
+      "Reduction from Lopsided Set Disjointness (LSD) (Unification Primitive)",
+      "Information Transfer / Epoch-based argument (Context)"
+    ],
+    "new_contribution": "A landmark paper showing that a large fraction of known static and dynamic cell-probe lower bounds **can be derived by reduction from a single communication complexity problem: Lopsided Set Disjointness (LSD)**.\n- **Impact:** This unified existing results, greatly simplifying proofs and yielding **new lower bounds** for previously unaddressed problems like **Reachability Oracles** and **4D Range Reporting**.\n- **Optimality:** Achieved a rigorous $\\Omega(\\log n)$ bound for Dynamic Connectivity, breaking the $\\Omega(\\log n / \\log\\log n)$ barrier established by the Chronogram method.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic Connectivity (Amortized):** $\\Omega(\\log n)$ per operation.\n**4D Range Reporting (Near-Linear Space):** $\\Omega(\\log n / \\log\\log n)$ query time.\n**Partial Match:** Tight space lower bound for constant query time."
+  },
+  {
+    "title": "Lower bounds for dynamic connectivity",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Erik D. Demaine"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic)",
+    "problem_studied": [
+      "** Dynamic Connectivity",
+      "Dynamic Language Membership Problems."
+    ],
+    "proof_techniques": [
+      "Information Transfer (Encoding Argument on Chronogram)",
+      "General Framework for Logarithmic Bounds"
+    ],
+    "new_contribution": "Introduced a powerful **general framework** for proving **logarithmic amortized lower bounds** in the cell-probe model, particularly for problems with low-information (1-bit) queries.\n- **Barrier Broken:** This was the **first work to break the $\\Omega(\\log n / \\log\\log n)$ barrier** for dynamic language membership problems, achieving a **true $\\Omega(\\log n)$ bound** for Dynamic Connectivity.\n- **Methodology:** The technique partitions the operation sequence into epochs and rigorously analyzes the **\"information transfer\"** required between epochs using an encoding argument based on a specialized hard distribution.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic Connectivity (Amortized):** $\\Omega(\\log n)$ per operation.\n**Trade-off:** $t_q \\cdot \\log(t_u / t_q) = \\Omega(\\log n)$ and $t_u \\cdot \\log(t_q / t_u) = \\Omega(\\log n)$."
+  },
+  {
+    "title": "Higher Lower Bounds for Near-Neighbor and Further Rich Problems",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static)",
+    "problem_studied": [
+      "** Near-Neighbor Search",
+      "Partial Match."
+    ],
+    "proof_techniques": [
+      "Direct-Sum Theorem for Richness (New Amplification Technique)",
+      "Richness Method (Underlying Principle)"
+    ],
+    "new_contribution": "Introduces a powerful **general technique to amplify** static cell-probe lower bounds (proven via the Richness Method) from the **polynomial-space regime to the near-linear space regime**.\n- **Core Technique:** Proves a new **Direct-Sum Theorem for the richness measure** in asymmetric communication complexity, allowing multiple queries to be simulated in parallel to achieve a stronger bound.\n- **Result:** Achieves bounds of $\\Omega(d / \\log d)$ for near-linear space structures, proving the first super-constant lower bounds for these problems in the most relevant space regime.",
+    "dependencies": [],
+    "lower_bound": "**Near-Neighbor / Partial Match (Near-Linear Space):** $\\Omega(d / \\log d)$, which is $\\Omega(\\log n / \\log\\log n)$ for $d=\\Theta(\\log n)$."
+  },
+  {
+    "title": "Randomization does not help searching predecessors",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Randomized)",
+    "problem_studied": [
+      "** Static Predecessor Search",
+      "2D Range Queries."
+    ],
+    "proof_techniques": [
+      "Randomized Cell-Probe Elimination (Extension of STOC '06)",
+      "Information Theory / Encoding Argument"
+    ],
+    "new_contribution": "Extends the deterministic \"Cell-Probe Elimination\" technique (from Pătraşcu and Thorup 2006) to work against **randomized query algorithms** with constant error probability.\n- **Conclusion:** Proves that for the **Predecessor problem** with near-linear space, the randomized lower bound **matches the deterministic bound**. This confirms that randomization offers no asymptotic advantage in this specific, crucial setting.",
+    "dependencies": [],
+    "lower_bound": "**Predecessor Search (Near-Linear Space, Randomized):** $\\Omega(\\log\\log U)$ query time, matching the deterministic van Emde Boas upper bound."
+  },
+  {
+    "title": "Time-space trade-offs for predecessor search",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Deterministic)",
+    "problem_studied": [
+      "** Static Predecessor Search."
+    ],
+    "proof_techniques": [
+      "Many Probes per Epoch (Chronogram refinement)",
+      "Reduction to Communication Games"
+    ],
+    "new_contribution": "Achieves **almost optimal bounds** for 2D orthogonal range counting in the Group Model and Cell-Probe Model, substantially improving previous bounds.\n- **Dynamic Breakthrough:** The $\\Omega((\\log n \\log\\log n)^2)$ bound broke the long-standing dynamic barrier in the Group Model. This relied on forcing the algorithm to probe **many cells within a single time epoch**.\n- **Static Breakthrough:** Achieved $\\Omega(\\log n / \\log\\log n)$ in the general cell-probe model for near-linear space, matching known upper bounds.",
+    "dependencies": [],
+    "lower_bound": "**Dynamic (Group Model):** $\\Omega((\\log n \\log\\log n)^2)$ time per operation.\n**Static (Cell-Probe, Near-Linear Space):** $\\Omega(\\log n / \\log\\log n)$ time per query."
+  },
+  {
+    "title": "Don't rush into a union: take time to find your roots",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Amortized, Randomized)",
+    "problem_studied": [
+      "** Incremental Connectivity",
+      "Fully Dynamic Connectivity",
+      "Union-Find."
+    ],
+    "proof_techniques": [
+      "Communication Complexity Reduction",
+      "Information Transfer (Threshold Phenomenon)"
+    ],
+    "new_contribution": "Demonstrates a **threshold phenomenon** in dynamic data structure lower bounds where a slightly reduced update time leads to an **exploding query time**.\n- **Result:** Shows that if the amortized update time $t_u$ for incremental connectivity is $o(\\log n / \\log \\log n)$, the query time $t_q$ must explode to $\\Omega(n^{1-o(1)})$. This means that if the structure cannot afford the time to \"find the roots\" during updates, it cannot organize information efficiently.\n- **Methodology:** The argument is proven by a reduction to a two-player communication game where an excessively fast update time creates a critical communication bottleneck.",
+    "dependencies": [],
+    "lower_bound": "**Incremental Connectivity (Trade-off):** $t_u = o(\\log n / \\log \\log n) \\implies t_q \\ge n^{1-o(1)}$.\n**Fully Dynamic Connectivity:** $t_u = o(\\log n) \\implies t_q \\ge n^{1-o(1)}$."
+  },
+  {
+    "title": "Dynamic Integer Sets with Optimal Rank, Select, and Predecessor Search",
+    "authors": [
+      "** Mihai Patrascu",
+      "Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Word RAM",
+    "problem_studied": [
+      "** Dynamic integer sets supporting Insert",
+      "Delete",
+      "Predecessor",
+      "Successor",
+      "Rank",
+      "and Select."
+    ],
+    "proof_techniques": [
+      "Dynamic Fusion Trees / Fusion Nodes (Algorithmic Upper Bound)",
+      "Information Transfer Lower Bound (Contextual Optimality)"
+    ],
+    "new_contribution": "Presents a fully dynamic, implementable data structure on the Word RAM that achieves **optimal time complexity** for Rank, Select, and Predecessor operations.\n- **Core Upper Bound:** The primary innovation is the **Dynamic Fusion Node**, which resolves a long-standing open problem (posed by Ajtai et al. 1983) by supporting all these operations in *constant time* for small sets ($n=w^{O(1)}$) on the Word RAM.\n- **Optimality:** The resulting dynamic fusion tree achieves $O(\\log n / \\log w)$ time, matching the established cell-probe lower bounds.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(\\log n / \\log w)$ (matched by the upper bound)."
+  },
+  {
+    "title": "Cell-Probe Lower Bounds for Succinct Partial Sums",
+    "authors": [
+      "** Mihai Pătraşcu",
+      "Emanuele Viola"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Succinct)",
+    "problem_studied": [
+      "** Partial Sums",
+      "Rank",
+      "Select in the succinct data structure regime."
+    ],
+    "proof_techniques": [
+      "Information Transfer",
+      "Cell Publishing (Iterative Encoding Argument)"
+    ],
+    "new_contribution": "Establishes a **tight lower bound** for the Partial Sums problem in the succinct data structure regime.\n- **Methodology:** The paper introduces the **iterative \"Cell Publishing\" argument**, a major refinement of the Information Transfer method. This technique iteratively partitions memory cells into \"published\" (free to access) and \"un-published\" sets. This process, if too efficient, leads to a contradiction by proving the input could be overly compressed.\n- **Optimality:** The derived space/probe trade-off is shown to be essentially optimal, matching an upper bound presented by Pătraşcu (2008).",
+    "dependencies": [],
+    "lower_bound": "**Succinct Partial Sums:** $n + n/w^{O(t)}$ bits of space for $t$ probes."
+  },
+  {
+    "title": "Limits of Preprocessing for Single-Server PIR",
+    "authors": [
+      "** Giuseppe Persiano",
+      "Kevin Yeo"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Cryptographic)",
+    "problem_studied": [
+      "** Single-Server Private Information Retrieval (PIR) with Preprocessing."
+    ],
+    "proof_techniques": [
+      "Cell Sampling / Incompressibility (Cryptographic Adaptation)",
+      "Information Theory / Entropy Argument"
+    ],
+    "new_contribution": "Proves a significantly stronger lower bound for **Single-Server PIR with Preprocessing** than prior work, achieving a computational lower bound of $tr = \\Omega(n \\log n)$.\n- **Methodology:** The core technical advance is a **novel fusion of the Cell Sampling/Incompressibility technique with cryptographic privacy guarantees**. This is used to construct a powerful polynomial-time adversary that can violate privacy unless the time-space trade-off is sufficiently high, leading to a contradiction via an impossible encoding argument.",
+    "dependencies": [],
+    "lower_bound": "**Computational PIR with Preprocessing:** $t \\cdot r = \\Omega(n \\log n)$ when redundancy $r = \\Omega(\\log n)$.\n**Information-Theoretic PIR with Preprocessing:** $t + r = \\Omega(n)$."
+  },
+  {
+    "title": "On the Complexity of the (Approximate) Nearest Colored Node Problem",
+    "authors": [
+      "** Maximilian Probst"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static)",
+    "problem_studied": [
+      "** Static (Approximate) Nearest Colored Node Problem."
+    ],
+    "proof_techniques": [
+      "Reduction from Colored Predecessor",
+      "Extension to Approximate Queries"
+    ],
+    "new_contribution": "Extends the lower bound for the exact Nearest Colored Node problem to the **approximate version**, showing that the hardness holds even for a polylogarithmic approximation factor.\n- **Methodology:** This is achieved by adapting the **reduction from the hard Colored Predecessor problem** (established by Pătraşcu and Thorup) to the approximate setting.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(\\log \\sigma / (\\log(S/n) + \\log \\log n))$ for $O(\\text{poly}\\log(n))$-approximation (where $\\sigma$ is the number of colors)."
+  },
+  {
+    "title": "A Lower Bound for Succinct Rank Queries",
+    "authors": [
+      "** Mihai Pătraşcu"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Succinct)",
+    "problem_studied": [
+      "** Succinct Rank Queries."
+    ],
+    "proof_techniques": [
+      "Information Theory / Encoding Argument (Succinct Regime)",
+      "Time-Redundancy Trade-off Analysis"
+    ],
+    "new_contribution": "Proves a lower bound for **succinct rank queries** that shows the resulting redundancy/query trade-off is **essentially optimal**.\n- **Result:** This work provided a **qualitative improvement** to previous bounds by showing an exponential dependence between query time and redundancy. This type of lower bound is crucial for verifying the optimality of space-efficient data structures.",
+    "dependencies": [],
+    "lower_bound": "Shows an exponential dependence between query time and redundancy (details match bounds in Pătraşcu and Viola 2010)."
+  },
+  {
+    "title": "Lower bounds for predecessor searching in the cell probe model",
+    "authors": [
+      "** Pranab Sen",
+      "S. Venkatesh"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Randomized, Quantum Address-Only)",
+    "problem_studied": [
+      "** Static Predecessor Searching",
+      "Rank Parity",
+      "Greater-Than."
+    ],
+    "proof_techniques": [
+      "Strong Round Elimination Lemma (Information-Theoretic Refinement)",
+      "Average Encoding Theorem"
+    ],
+    "new_contribution": "Develops a **stronger, information-theoretic version of the Round Elimination Lemma**.\n- **Randomization/Quantum Extension:** This improved lemma is used to extend the optimal lower bounds for predecessor search to **randomized** and **'address-only' quantum query schemes**, matching the known deterministic bounds (Beame and Fich). This confirms the limits of randomization in this setting.",
+    "dependencies": [],
+    "lower_bound": "$t = \\Omega(\\log \\log m / \\log \\log \\log m)$ and $t = \\Omega(\\log n / \\log \\log n)$ (matching deterministic bounds for various parameter settings)."
+  },
+  {
+    "title": "Similarity search and locality sensitive hashing using ternary content addressable memories",
+    "authors": [
+      "** Rajendra Shinde",
+      "Ashish Goel",
+      "Pankaj Gupta",
+      "Debojyoti Dutta"
+    ],
+    "year": null,
+    "model": "** Ternary Content Addressable Memory (TCAM)",
+    "problem_studied": [
+      "** Approximate Nearest Neighbor Search (ANN) in Euclidean space."
+    ],
+    "proof_techniques": [
+      "Ternary Locality Sensitive Hashing (TLSH) (Algorithmic Construction)",
+      "Algorithmic Use of TCAM Hardware (Upper Bound)",
+      "Cell-Probe Lower Bounds (Contextual Benchmarking)"
+    ],
+    "new_contribution": "Presents a new algorithmic approach, **Ternary Locality Sensitive Hashing (TLSH)**, that solves the Approximate Nearest Neighbor Search (ANN) problem in Euclidean space with **$O(1)$ query time and near-linear space**.\n- **Hardware Leverage:** This result works around the best known cell-probe lower bounds by utilizing specialized hardware: the **Ternary Content Addressable Memory (TCAM)**.",
+    "dependencies": [],
+    "lower_bound": "**ANN (Contextual):** Cited that existing cell-probe lower bounds prevent achieving $O(1)$ query time with near-linear space in a general model."
+  },
+  {
+    "title": "Local decodability of the Burrows-Wheeler transform",
+    "authors": [
+      "** Sandip Sinha",
+      "Omri Weinstein"
+    ],
+    "year": null,
+    "model": "** Word-RAM, Cell-Probe",
+    "problem_studied": [
+      "** Succinct local decoding of BWT-compressed text and compressed pattern matching."
+    ],
+    "proof_techniques": [
+      "Reduction from Lopsided Set Disjointness (LSD)",
+      "Three-Way Trade-off Analysis"
+    ],
+    "new_contribution": "Provides a new cell-probe lower bound for **Approximate Distance Oracles (ADO)** that holds for **sparse graphs** (polylog($n$)-degree), an improvement over prior bounds that only applied to dense graphs.\n- **Result:** Establishes a **three-way trade-off** between space ($S$), stretch ($\\alpha$), and query time ($t$), showing $S \\approx n^{1+\\Omega(1/(t \\cdot \\alpha))}$.\n- **Methodology:** The lower bound is achieved by reduction from the canonical hard problem, **Lopsided Set Disjointness (LSD)**, directly leveraging the Pătraşcu unification framework.",
+    "dependencies": [],
+    "lower_bound": "$S \\ge n^{1+\\Omega(1/(t \\cdot \\alpha))}$ (where $\\alpha$ is the stretch factor)."
+  },
+  {
+    "title": "A lower bound for the dictionary problem under a hashing model",
+    "authors": [
+      "** R. Sundar"
+    ],
+    "year": null,
+    "model": "** Multilevel Hashing Model (based on Cell-Probe)",
+    "problem_studied": [
+      "** Dictionary Problem."
+    ],
+    "proof_techniques": [
+      "Multilevel Hashing Model Analysis (New Model)",
+      "Amortized Lower Bound Argument"
+    ],
+    "new_contribution": "Provides a non-trivial **lower bound for the Dictionary Problem** under a **Multilevel Hashing Model** designed to be more realistic than prior models.\n- **Significance:** The paper proves that dictionary operations require $\\Omega(\\log n)$ amortized time in this specific model. This was the first non-trivial lower bound for the Dictionary problem in a general model that accounts for limited word size and realistically measures the cost of updates.\n- **Separation:** The result also separates the deterministic and randomized complexities of the problem within this model.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(\\log n)$ amortized time per operation."
+  },
+  {
+    "title": "Near-optimal fully-dynamic graph connectivity",
+    "authors": [
+      "** Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Pointer Machine (Algorithm); Cell-Probe (Lower Bound Context)",
+    "problem_studied": [
+      "** Fully Dynamic Connectivity."
+    ],
+    "proof_techniques": [
+      "Hierarchical Graph Decomposition (Algorithmic)",
+      "Randomized Sampling (Algorithmic)"
+    ],
+    "new_contribution": "Presents a near-optimal **algorithmic upper bound** for fully dynamic graph connectivity.\n- **Result:** Achieves an update time of $O(\\log n (\\log \\log n)^3)$ and a query time of $O(\\log n / \\log \\log \\log n)$. This algorithm provides an upper bound that nearly matches the known cell-probe lower bounds, confirming its near-optimality.",
+    "dependencies": [],
+    "lower_bound": "N/A (Upper Bound Paper)"
+  },
+  {
+    "title": "Mihai Pătraşcu: obituary and open problems",
+    "authors": [
+      "** Mikkel Thorup"
+    ],
+    "year": null,
+    "model": "** Cell-Probe",
+    "problem_studied": [
+      "** Survey of Mihai Pătraşcu's core contributions (dynamic prefix sums",
+      "succinct data structures",
+      "2D range counting",
+      "etc.) and open problems."
+    ],
+    "proof_techniques": [
+      "Information Transfer",
+      "Multiphase Problem Framework",
+      "Novel Combinatorial Arguments"
+    ],
+    "new_contribution": "This paper is a **survey and tribute** that contextualizes Pătraşcu's profound contributions to data structure lower bounds, including his breakthroughs that surpassed the classical $\\Omega(\\log n / \\log \\log n)$ barrier.\n- **Key Focus:** Highlights Pătraşcu's work that achieved the tight $\\Omega(\\log n)$ bound for dynamic prefix sums (with Demaine) and the unproven **Multiphase Conjecture**, which remains a primary open problem.",
+    "dependencies": [],
+    "lower_bound": "Reports the $\\Omega(\\log n)$ bound for dynamic prefix sums (achieved by Pătraşcu and Demaine, 2004)."
+  },
+  {
+    "title": "Dynamic Ordered Sets with Approximate Queries, Approximate Heaps and Soft Heaps",
+    "authors": [
+      "** Mikkel Thorup",
+      "Or Zamir",
+      "Uri Zwick"
+    ],
+    "year": null,
+    "model": "** Word RAM / Cell-Probe",
+    "problem_studied": [
+      "** Dynamic ordered sets with approximate SELECT",
+      "RANK",
+      "NEAREST-NEIGHBOR",
+      "approximate heaps",
+      "and soft heaps."
+    ],
+    "proof_techniques": [
+      "Reduction from Exact to Approximate Problems (Lower Bounds)",
+      "Equivalence Proofs (Between Dynamic and Static Structures)"
+    ],
+    "new_contribution": "Establishes complexity separations and equivalences for dynamic problems involving approximation.\n- **Separation:** Shows a complexity **separation between approximate SELECT and approximate RANK** in the Word RAM model.\n- **Equivalence:** Establishes an equivalence between **approximate heaps** and the static ordered partitioning problem, and between **soft heaps** and exact sorting, clarifying the complexity of approximate priority queues.\n- **Methodology:** Lower bounds are proved by reducing the known hard exact problems (e.g., SELECT/RANK) to their approximate counterparts.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(\\log n / \\log(w\\Delta))$ for approximate SELECT."
+  },
+  {
+    "title": "New Sampling Lower Bounds via the Separator",
+    "authors": [
+      "** Emanuele Viola"
+    ],
+    "year": null,
+    "model": "** Cell-Probe / Decision Forest",
+    "problem_studied": [
+      "** Sampling complexity of Rank and Predecessor distributions."
+    ],
+    "proof_techniques": [
+      "Cell-Probe Sampling Separator (The Separator) (New Framework)",
+      "Comet Combinatorial Structure",
+      "Reduction from Sampling to Data Structure Lower Bounds"
+    ],
+    "new_contribution": "Introduces the **Cell-Probe Sampling Separator**, a new technique used to obtain new separations within complexity classes (like $\\text{AC}^0$) and a hierarchy theorem for sampling complexity.\n- **Unification:** The Separator tool is used to give a new proof for the Pătraşcu-Viola data-structure lower bound for Rank, effectively **unifying sampling and data-structure lower bounds**.",
+    "dependencies": [],
+    "lower_bound": "Used to confirm the established lower bound for Rank."
+  },
+  {
+    "title": "Certificates in Data Structures",
+    "authors": [
+      "** Yaoyu Wang",
+      "Yitong Yin"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Static, Deterministic/Nondeterministic)",
+    "problem_studied": [
+      "** Approximate Near Neighbor (ANN)",
+      "Partial Match",
+      "Reachability",
+      "Range Counting."
+    ],
+    "proof_techniques": [
+      "Richness Method (for Certificates)",
+      "Direct-Sum Richness Lemma (for Certificates)"
+    ],
+    "new_contribution": "Introduces the notion of **certificates** (nondeterministic cell probes).\n- **Technique Amplification:** The core innovation is proving that the classic **Richness Lemma** and the **Direct-Sum Richness Lemma** hold for this stronger, nondeterministic model, and yield **better parameters**.\n- **Result:** Used to achieve the highest known cell-probe lower bounds for several problems, including a groundbreaking $\\Omega(d)$ bound for ANN in the strictly linear space regime.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(d)$ for ANN when space is strictly linear."
+  },
+  {
+    "title": "Amortized Dynamic Cell-Probe Lower Bounds from Four-Party Communication",
+    "authors": [
+      "** Omri Weinstein",
+      "Huacheng Yu"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, Amortized, Randomized)",
+    "problem_studied": [
+      "** Dynamic 2D Weighted Orthogonal Range Counting (2D-ORC)."
+    ],
+    "proof_techniques": [
+      "Four-Party Asymmetric Non-Deterministic Communication (4ANC) (New Model)",
+      "Reduction to Communication Complexity",
+      "Chronogram/Cell-Sampling (Contextual refinement)"
+    ],
+    "new_contribution": "Introduces the **4ANC communication model** to prove strong **amortized, randomized cell-probe lower bounds**.\n- **Result:** Proves an $\\Omega(n (\\log n / \\log \\log n)^2)$ total cell-probe lower bound for 2D-ORC, establishing the **highest amortized lower bound to date** for any problem at the time.\n- **Sharp Threshold:** This result demonstrates a **\"sharp threshold\" phenomenon**, where the lower bound is tight against a deterministic worst-case upper bound, regardless of exponentially small error probability.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(n (\\log n / \\log \\log n)^2)$ total cell probes over $n$ operations."
+  },
+  {
+    "title": "On the Cell Probe Complexity of Dynamic Membership",
+    "authors": [
+      "** Ke Yi",
+      "Qin Zhang"
+    ],
+    "year": null,
+    "model": "** Cell-Probe (Dynamic, with Cache/Large Word Size)",
+    "problem_studied": [
+      "** Dynamic Membership Problem."
+    ],
+    "proof_techniques": [
+      "Yao's Minimax Principle (Randomized to Deterministic Conversion)",
+      "Information Theory (Entropy Argument)",
+      "Cache Model Analysis"
+    ],
+    "new_contribution": "Shows that even if a dynamic data structure has a constant-size **cache** and large word size ($w$), the **expected amortized update cost** for the Dynamic Membership Problem must remain $\\Omega(1)$, provided the query time is fast.\n- **Separation:** This proves that Membership is inherently hard and does not benefit from hardware features like large block writes/cache access, separating it from other dynamic problems.",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(1)$ expected amortized update cost, provided expected query cost is $1+\\delta$."
+  },
+  {
+    "title": "Cell-Probe Proofs",
+    "authors": [
+      "** Yitong Yin"
+    ],
+    "year": null,
+    "model": "** Cell-Probe",
+    "problem_studied": [
+      "** Survey of data structure lower bound techniques."
+    ],
+    "proof_techniques": [
+      "Richness Lemma (Stronger Version)",
+      "Cell-Sampling",
+      "Isoperimetric Inequalities (Metric Expansion)"
+    ],
+    "new_contribution": "Proves a strong **average-case lower bound** for ANN search, matching the highest known *worst-case* bounds at the time.\n- **Methodology:** Achieves this by developing a **stronger version of the Richness Lemma** using **Cell-Sampling**. This establishes a tighter connection between cell-probe complexity and the geometric properties of the metric space (Isoperimetric Inequalities/Metric Expansion).",
+    "dependencies": [],
+    "lower_bound": "$\\Omega(d/\\log s)$ (matching prior worst-case bounds in specific regimes)."
+  }
+]

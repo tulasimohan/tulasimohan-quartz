@@ -1,0 +1,305 @@
+
+
+import re
+import json
+
+def parse_links_from_search_results(search_results_string):
+    links_data = {}
+    # Regex to capture file path, line number, and the full link content
+    # It looks for 'File: <path>\nL<line_num>: ... [[<link_content>]]'
+    pattern = re.compile(r"File: (.*?)\nL(\d+):.*?\s*\[\[(.*?)\]\]")
+
+    for match in pattern.finditer(search_results_string):
+        file_path = match.group(1)
+        line_number = int(match.group(2))
+        link_content = match.group(3)
+
+        if link_content not in links_data:
+            links_data[link_content] = []
+        links_data[link_content].append({
+            "file": file_path,
+            "line": line_number
+        })
+    return links_data
+
+if __name__ == "__main__":
+    # This string would be the actual output from the search_file_content tool
+    search_results = """
+File: Papers/kun-koAnAdaptiveStep2019.md
+L16: > Authors:: [[people/Young Kun-Ko|Young Kun-Ko]], [[people/Omri Weinstein|Omri Weinstein]],
+---
+File: Papers/pVatrascuLowerBounds2dimensional2007.md
+L15: > Authors:: [[people/M. Pˇatra¸scu|M. Pˇatra¸scu]],
+L26: problems:: [[../../1_Problems/Data_Structures/Both/Range Queries/Range Reporting|Range Reporting]]
+---
+File: Papers/borodinLowerBoundsHigh1999.md
+L19: > Authors:: [[people/Allan Borodin|Allan Borodin]], [[people/Rafail Ostrovsky|Rafail Ostrovsky]], [[people/Yuval Rabani|Yuval Rabani]],
+---
+File: Papers/jorgensenRangeSelectionMedian2011.md
+L26: > Authors:: [[people/A. Jørgensen|A. Jørgensen]], [[people/Kasper Green Larsen|Kasper Green Larsen]],
+L37: techniques:: same as [[../DS_papers/pVatrascuLowerBounds2dimensional2007|pVatrascuLowerBounds2dimensional2007]]
+L38: problems:: [[../../1_Problems/Data_Structures/Static/Range selection|Range selection]], Prefix selection, Bounded rank prefix selection, Fixed rank range selection
+---
+File: Papers/larsenCellProbeComplexity2012.md
+L15: > Authors:: [[people/Kasper Green Larsen|Kasper Green Larsen]],
+---
+File: Papers/andoniOptimalHashingBased2016.md
+L23: > Authors:: [[people/Alexandr Andoni|Alexandr Andoni]], [[people/Thijs Laarhoven|Thijs Laarhoven]], [[people/Ilya P. Razenshteyn|Ilya P. Razenshteyn]], [[people/Erik Waingarten|Erik Waingarten]],
+---
+File: Papers/henzingerFullyDynamicCycle1994.md
+L16: > Authors:: [[people/Monika Henzinger|Monika Henzinger]],
+L27: problems:: Dynamic [[Cycle eauivalence]] problem
+L28: techniques:: reduction to [[../../1_Problems/Data_Structures/Static/Prefix Parity|Prefix Parity]]
+---
+File: Papers/greveCellProbeLower2010.md
+L21: > Authors:: [[people/M. Greve|M. Greve]], [[people/A. Jørgensen|A. Jørgensen]], [[people/Kasper Green Larsen|Kasper Green Larsen]], [[people/Jakob Truelsen|Jakob Truelsen]],
+L32: problems:: [[../../1_Problems/Data_Structures/Static/Range Mode|Range Mode]] , [[../../1_Problems/Data_Structures/Static/Range k frequency|Range k frequency]] problem
+L33: techniques:: reductions from [[../../1_Problems/Communication_Complexity/SetDisjointness#^f74f8c|Lopsided Set Disjointness]] and [[../../1_Problems/Data_Structures/Stabbing Queries/2D Rectangle Stabbing|2D Rectangle Stabbing]]
+L37: - For any constant $K > 1$, this is equivalent to [[../../1_Problems/Data_Structures/Stabbing Queries/2D Rectangle Stabbing|2D Rectangle Stabbing]] , 4-sided 3D othogonal range emptiness.
+---
+File: Papers/patrascuHigherLowerBounds2006a.md
+L20: > Authors:: [[people/Mihai Patrascu|Mihai Patrascu]], [[people/Mikkel Thorup|Mikkel Thorup]],
+L32: Problems:: randomised and exact [[../../1_Problems/Data_Structures/Both/Nearest Neighbour|Nearest Neighbour]], [[../../1_Problems/Data_Structures/Both/Nearest Neighbour#^dfa095|Approximate Nearest Neighbour]], randomised [[../../1_Problems/Data_Structures/Static/Partial Match|Partial Match]] , any problem where richness is used
+L46: | [[miltersenDataStructuresAsymmetric1998]]                                            | $\Omega(\sqrt{\log d})$ | STOC'95                       | [[../../1_Problems/Data_Structures/Static/Partial Match\|Partial Match]]                  |
+L48: | [[../Unsorted DS_LB/borodinLowerBoundsHigh1999\|borodinLowerBoundsHigh1999]]         | $\Omega(\log d)$        | STOC'99                       | [[../../1_Problems/Data_Structures/Static/Partial Match\|Partial Match]]                  |
+L49: | [[../Unsorted DS_LB/barkolTighterBoundsNearest2000\|barkolTighterBoundsNearest2000]] | $\Omega(d/\log n)$      | STOC'00                       | randomized [[../../1_Problems/Data_Structures/Both/Nearest Neighbour\|Nearest Neighbour]] |
+L50: | [[jayramCellprobeLowerBounds2004]]                                                   | $\Omega(d/\log^2n)$     | STOC'03                       | [[../../1_Problems/Data_Structures/Both/Nearest Neighbour\|Nearest Neighbour]]            |
+L51: | Ding Liu                                                                             | $\Omega(d)$             | Information Processing Papers | [[../../1_Problems/Data_Structures/Both/Nearest Neighbour\|Nearest Neighbour]]            |
+L58: | [[../Unsorted DS_LB/chakrabartiOptimalRandomisedCell2004\|chakrabartiOptimalRandomisedCell2004]] | FOCS'04 | $\Omega(\log \log /\log \log \log d)$ |
+---
+File: Papers/dvirStaticDataStructure2018.md
+L16: > Authors:: [[people/Zeev Dvir|Zeev Dvir]], [[people/Alexander Golovnev|Alexander Golovnev]], [[people/Omri Weinstein|Omri Weinstein]],
+---
+File: Papers/paVtrascuLowerBounds2dimensional2007.md
+L16: > Authors:: [[people/Mihai Paˇtraşcu|Mihai Paˇtraşcu]],
+L28: - Large fraction of DS Lower bounds follow from Lopsided Set Disjointness ([[SetDisjointness#Lopsided Set Disjointness (LSD)|LSD]]).
+L35: 1. $\Omega(\log n/\log \log n)$ bound for [[../../1_Problems/Data_Structures/Both/Range Queries/Range Reporting|Range Reporting]] given space $O(n \cdot \text{polylog}(n))$.
+L36: 2. A tight space lower bound for [[Partial Match]] for constant query time.
+L38: 4. Optimal randomized lower bounds for [[SetDisjointness#Lopsided Set Disjointness (LSD)|LSD]].
+---
+File: Papers/cliffordLowerBoundsFor2011.md
+L22: > Authors:: [[people/R. Clifford|R. Clifford]], [[people/Markus Jalsenius|Markus Jalsenius]],
+L32: problems:: streaming problems[[Integer multiplication]] , [[Convolution]]
+---
+File: Papers/iaconoUsingHashingSolve2012.md
+L12: We consider the dictionary problem in external memory and improve the update time of the well-known [[buffer tree]] by roughly a logarithmic factor.
+L21: > Authors:: [[people/John Iacono|John Iacono]], [[people/Mihai Pătraşcu|Mihai Pătraşcu]],
+L33: Problems:: [[Dictionary|Dictionary]]
+---
+File: Papers/ajtaiLowerBoundFinding1988.md
+L18: > Authors:: [[people/M. Ajtai|M. Ajtai]],
+L28: Problems:: [[../../1_Problems/Data_Structures/Both/Predecessor|Predecessor]]
+---
+File: Papers/greenFurther2021.md
+L15: > Authors:: [[people/Kasper Green Larsen|Kasper Green Larsen]], [[people/Jonathan Lindegaard Starup|Jonathan Lindegaard Starup]], [[people/Jesper Steensgaard|Jesper Steensgaard]],
+---
+File: Papers/bhattacharyaCoarseGrainedComplexity2020.md
+L37: > Authors:: [[people/Sayan Bhattacharya|Sayan Bhattacharya]], [[people/Danupon Nanongkai|Danupon Nanongkai]], [[people/Thatchaphol Saranurak|Thatchaphol Saranurak]],
+---
+File: Papers/almanDynamicParameterizedProblems2017.md
+L22: > Authors:: [[people/Josh Alman|Josh Alman]], [[people/Matthias Mnich|Matthias Mnich]], [[people/V. V. Williams|V. V. Williams]],
+---
+File: Papers/cliffordNewUnconditionalHardness2015.md
+L18: > Authors:: [[people/R. Clifford|R. Clifford]], [[people/A. Jørgensen|A. Jørgensen]], [[people/Kasper Green Larsen|Kasper Green Larsen]],
+L30: problems:: [[Matrix vector multiplication]]
+---
+File: Papers/gronlundTightLowerBounds2016.md
+L17: > Authors:: [[people/Allan Grønlund|Allan Grønlund]], [[people/Kasper Green Larsen|Kasper Green Larsen]],
+L28: Techniques:: probe elimination + [[patrascuTimespaceTradeoffsPredecessor2006]]
+L30: problems:: [[../../1_Problems/Data_Structures/Both/Range Queries/Orthogonal Range Reporting|Orthogonal Range Reporting]] , [[Ball inheritence]] problem
+---
+File: Papers/ben-amramGeneralizationLowerBound2001.md
+L17: > Authors:: [[people/Amir M. Ben-Amram|Amir M. Ben-Amram]], [[people/Zvi Galil|Zvi Galil]],
+---
+File: Papers/brodyAdapt2015.md
+L16: > Authors:: [[people/Joshua Brody|Joshua Brody]], [[people/Kasper Green Larsen|Kasper Green Larsen]],
+---
+File: Papers/larsenCrossingLogarithmicBarrier2018.md
+L17: > Authors:: [[people/Kasper Green Larsen|Kasper Green Larsen]], [[people/Omri Weinstein|Omri Weinstein]], [[people/Huacheng Yu|Huacheng Yu]],
+L18: > Related:: [[Range selection and median: Tight cell probe lower bounds and adaptive data structures]], [[Logarithmic Lower Bounds in the Cell-Probe Model]], [[Tight bounds for the partial-sums problem]], [[Concrete mathematics: a foundation for computer science]], [[Range searching]], [[Should tables be sorted?]], [[Lower bounds for 2-dimensional range counting]], [[Space-efficient and fast algorithms for multidimensional dominance reporting and counting]], [[Models and techniques for proving data structure lower bounds]], [[The cell probe complexity of succinct data structures]], [[Mihai Pˇatras ̧cu: Obituary and open problems]], [[Fast Modular Composition in any Characteristic]], [[Cell-probe proofs]], [[Towards optimal range medians]], [[Pseudorandomness]], [[Bounds for small-error and zero-error quantum algorithms]],
+L30: problems:: [[../../1_Problems/Data_Structures/Both/Range Queries/Range Counting|Range Counting]] over $\mathbb{F}_2$, [[../../1_Problems/Data_Structures/Both/Range Queries/2D Range Reporting|2D Range Reporting]] , [[2D Rectangle Stabbing]] , [[Range Median]]
+---
+File: Papers/miltersenLowerBoundsUnionSplitFind1994.md
+L25: > Authors:: [[people/Peter Bro Miltersen|Peter Bro Miltersen]],
+L38: problems:: [[Union-Split-Find]] , Dynamic Prefixes, [[../../1_Problems/Data_Structures/Both/Range Queries/1D Range Queries|1D Range Queries]]
+---
+File: Papers/afshaniImprovedPointerMachine2013.md
+L20: > Authors:: [[people/Peyman Afshani|Peyman Afshani]],
+L32: Problems:: [[../../1_Problems/Data_Structures/Both/Range Queries/Range Reporting#^7dc49f|Simplex Range Reporting]] , [[../../1_Problems/Data_Structures/Both/Range Queries/Range Reporting#^e7eced|Half-space Range Reporting]]
+---
+File: Papers/abdullahADirectedIsoperimetric2014.md
+L16: > Authors:: [[people/A. Abdullah|A. Abdullah]], [[people/Suresh Venkatasubramanian|Suresh Venkatasubramanian]]
+L26: Problems::[[../../1_Problems/Data_Structures/Both/Nearest Neighbour#^026236|Bregmen Nearest Approximate Neighbour]]
+---
+File: Papers/almanCellProbeLower2017.md
+L20: > Authors:: [[people/Josh Alman|Josh Alman]], [[people/Joshua R. Wang|Joshua R. Wang]], [[people/Huacheng Yu|Huacheng Yu]],
+L31: Problems::  Online [[Set Intersection]], [[Group Range]], [[../../1_Problems/Data_Structures/Dynamic/Connectivity#^e48c5b|Dynamic Connectivity for forests]]
+---
+File: Papers/patrascuDontRushUnion2011.md
+L15: > Authors:: [[people/Mihai Pătraşcu|Mihai Pătraşcu]], [[people/Mikkel Thorup|Mikkel Thorup]],
+L16: > Related:: [[Towards polynomial lower bounds for dynamic problems]],
+L28: problems:: [[../../1_Problems/Data_Structures/Dynamic/Connectivity|Connectivity]] and its [[../../Notes/Patrascu, Thorup lowerbound#^d7f2d7|variant]]
+---
+File: Papers/chakrabartiOptimalRandomisedCell2004.md
+L17: > Authors:: [[people/Amit Chakrabarti|Amit Chakrabarti]], [[people/O. Regev|O. Regev]],
+L29: problems:: approximate [[../../1_Problems/Data_Structures/Both/Nearest Neighbour|Nearest Neighbour]] search on hamming cube,
+---
+File: Papers/patrascuLowerBoundsDynamic2004.md
+L15: > Authors:: [[people/Mihai Pǎtraşcu|Mihai Pǎtraşcu]], [[people/Erik D. Demaine|Erik D. Demaine]],
+L27: problems:: [[../../1_Problems/Data_Structures/Dynamic/Connectivity|Connectivity]]
+---
+File: Papers/cliffordTimeBoundsFor2014.md
+L16: > Authors:: [[people/R. Clifford|R. Clifford]], [[people/Markus Jalsenius|Markus Jalsenius]], [[people/Benjamin Sach|Benjamin Sach]],
+---
+File: Papers/larsenOptimalNonAdaptiveCell2024.md
+L12: We present a simple and provably optimal non-adaptive cell probe data structure for the static [[Dictionary|Dictionary]] problem.
+L20: > Authors:: [[people/Kasper Green Larsen|Kasper Green Larsen]], [[people/Rasmus Pagh|Rasmus Pagh]], [[people/Giuseppe Persiano|Giuseppe Persiano]], [[people/Toniann Pitassi|Toniann Pitassi]], [[people/Kevin Yeo|Kevin Yeo]], [[people/Or Zamir|Or Zamir]],
+L31: techniques:: [[Cell Sampling is Natural|Cell Sampling]]
+L32: problems:: [[Dictionary|Dictionary]] , [[Membership|Membership]]
+---
+File: Papers/chanLinearSpaceDataStructures2014.md
+L21: > Authors:: [[people/Timothy M. Chan|Timothy M. Chan]], [[people/Stephane Durocher|Stephane Durocher]], [[people/Kasper Green Larsen|Kasper Green Larsen]], [[people/Jason Morrison|Jason Morrison]], [[people/Bryan T. Wilkinson|Bryan T. Wilkinson]],
+L34: Problems:: [[../../1_Problems/Data_Structures/Static/Range Mode|Range Mode]]
+L36: Give upper bounds for [[../../1_Problems/Data_Structures/Static/Range Mode|Range Mode]]
+---
+File: Papers/galCellProbeComplexity2007.md
+L22: > Authors:: [[people/Anna Gál|Anna Gál]], [[people/Peter Bro Miltersen|Peter Bro Miltersen]],
+L33: problems:: [[../../1_Problems/Data_Structures/Both/Polynomial Evaluation|Polynomial Evaluation]], [[Substring search]], [[Prefix sum]], [[Membership]]
+---
+File: Papers/fredmanLowerBoundsFully1998.md
+L20: > Authors:: [[people/Michael L. Fredman|Michael L. Fredman]], [[people/Monika Rauch Henzinger|Monika Rauch Henzinger]],
+L32: techniques:: reductions to  [[prefix parity sum]]
+L33: problems:: dynamic [[../../1_Problems/Data_Structures/Dynamic/Connectivity#^a8c185|Connectivity]] in planar graphs, dynamic [[planarity testing]]
+---
+File: Papers/cliffordCellprobeBoundsOnline2014.md
+L22: > Authors:: [[people/R. Clifford|R. Clifford]], [[people/Markus Jalsenius|Markus Jalsenius]], [[people/Benjamin Sach|Benjamin Sach]],
+---
+File: Papers/fredmanCellProbeComplexity1989.md
+L82: > Authors:: [[people/M. Fredman|M. Fredman]], [[people/M. Saks|M. Saks]],
+L93: problems:: [[DS Problems/Dynamic/Partial Sums|Partial Sums]], List Representation, Subset Rank, Set Union
+---
+File: Papers/hellAFullyDynamic1999.md
+L23: > Authors:: [[people/P. Hell|P. Hell]], [[people/R. Shamir|R. Shamir]], [[people/R. Sharan|R. Sharan]],
+L34: problems:: [[../../1_Problems/Data_Structures/Dynamic/Recognition and Representation of Interval graphs#^308e20|proper interval graph recognition]] , [[../../1_Problems/Data_Structures/Dynamic/Recognition and Representation of Interval graphs#^4c0951|connectivity maintenance of interval graphs]]
+L35: techniques:: reduction from [[Prefix sum]]
+---
+File: Papers/bromiltersenCellProbeComplexity1995.md
+L16: > Authors:: [[people/Peter Bro Miltersen|Peter Bro Miltersen]],
+L36: problems:: [[../../1_Problems/Data_Structures/Both/Polynomial Evaluation|Polynomial Evaluation]]
+---
+File: Papers/cliffordCellProbeLower2016.md
+L16: > Authors:: [[people/R. Clifford|R. Clifford]], [[people/Markus Jalsenius|Markus Jalsenius]], [[people/Benjamin Sach|Benjamin Sach]],
+---
+File: Papers/liTightCellProbeLower2023.md
+L16: > Authors:: [[people/Tianxiao Li|Tianxiao Li]], [[people/Jingxun Liang|Jingxun Liang]], [[people/Huacheng Yu|Huacheng Yu]], [[people/Renfei Zhou|Renfei Zhou]],
+L27: techniques::[[Information Transfer(Demaine, Patrascu)|Information Transfer(Demaine, Patrascu)]]
+L28: problems:: [[Dictionary|Dictionary]]
+---
+File: Papers/barkolTighterBoundsNearest2000.md
+L22: > Authors:: [[people/Omer Barkol|Omer Barkol]], [[people/Y. Rabani|Y. Rabani]],
+---
+File: Papers/miltersenDataStructuresAsymmetric1998.md
+L15: > Authors:: [[people/Peter Bro Miltersen|Peter Bro Miltersen]], [[people/Noam Nisan|Noam Nisan]], [[people/Shmuel Safra|Shmuel Safra]], [[people/Avi Wigderson|Avi Wigderson]],
+L30: problems:: [[../../1_Problems/Data_Structures/Static/Dictionary|Dictionary]] , [[../../1_Problems/Data_Structures/Both/Predecessor|Predecessor]], [[../../1_Problems/Data_Structures/Static/Prefix Parity|Prefix Parity]], [[../../1_Problems/Communication_Complexity/Range Query|Range Query]], [[../../1_Problems/Communication_Complexity/Membership|Membership]], [[../../1_Problems/Communication_Complexity/Greater than|Greater than]], [[../../1_Problems/Communication_Complexity/SetDisjointness|SetDisjointness]] , [[../../1_Problems/Communication_Complexity/Span|Span]]
+---
+File: Papers/huangFullyDynamicConnectivity2016.md
+L16: > Authors:: [[people/Shang-En Huang|Shang-En Huang]], [[people/Dawei Huang|Dawei Huang]], [[people/T. Kopelowitz|T. Kopelowitz]], [[people/Seth Pettie|Seth Pettie]],
+---
+File: Papers/chakrabortyTightCellProbe2017.md
+L19: > Authors:: [[people/Diptarka Chakraborty|Diptarka Chakraborty]], [[people/Lior Kamma|Lior Kamma]], [[people/Kasper Green Larsen|Kasper Green Larsen]],
+L29: problems::succint [[Matrix vector multiplication]]
+---
+File: Papers/patrascuPolynomialLowerBounds2010.md
+L15: > Authors:: [[people/Mihai Patrascu|Mihai Patrascu]],
+L16: > Related:: [[Lower Bounds on Near Neighbor Search via Metric Expansion]], [[Tight bounds for the partial-sums problem]], [[Subcubic equivalences between graph centrality problems, apsp, and diameter]], [[Higher Lower Bounds for Near-Neighbor and Further Rich Problems]], [[Should tables be sorted?]], [[Lower bounds for 2-dimensional range counting]], [[On universal classes of extremely random constant-time hash functions]], [[Don't rush into a union: take time to find your roots]], [[Maximum flow and minimumcost flow in almost-linear time]], [[Negative-weight single-source shortest paths in nearlinear time]], [[Which problems have strongly exponential complexity?]],
+L27: Techniques:: reductions from [[3SUM]], [[Multiphase]] conditional lbs
+L28: problems:: dynamic [[../../1_Problems/Data_Structures/Dynamic/Reachability|Reachability]] , dynamic [[../../1_Problems/Data_Structures/Dynamic/shortest paths|Shortest paths]] , [[../../1_Problems/Data_Structures/Dynamic/Subgraph connectivity|Subgraph Connectivity]]  , [[../../1_Problems/Data_Structures/Dynamic/Langerman's problem|Langerman's problem]] , [[../../1_Problems/Data_Structures/Dynamic/Pagh's problem|Pagh's problem]] , [[../../1_Problems/Data_Structures/Dynamic/Erikson's problem|Erikson's problem]]
+---
+File: Papers/husfeldtLowerBoundsDynamic1996.md
+L18: > Authors:: [[people/Thore Husfeldt|Thore Husfeldt]], [[people/Theis Rauhe|Theis Rauhe]], [[people/Søren Skyum|Søren Skyum]],
+L30: problems:: [[Prefix sum]], [[Membership of Dyck languages]]
+---
+File: Papers/larsenHigherCellProbe2012.md
+L20: > Authors:: [[people/Kasper Green Larsen|Kasper Green Larsen]],
+L32: problems:: [[../../1_Problems/Data_Structures/Both/Polynomial Evaluation|Polynomial Evaluation]]
+---
+File: Papers/kortenStrongerCellProbe2025.md
+L17: > Authors:: [[people/Oliver Korten|Oliver Korten]], [[people/Toniann Pitassi|Toniann Pitassi]], [[people/Russell Impagliazzo|Russell Impagliazzo]],
+---
+File: Papers/chattopadhyayLittleAdviceCan2012.md
+L19: > Authors:: [[people/A. Chattopadhyay|A. Chattopadhyay]], [[people/J. Edmonds|J. Edmonds]], [[people/Faith Ellen|Faith Ellen]], [[people/T. Pitassi|T. Pitassi]],
+---
+File: Papers/miltersenCellProbeComplexity1999.md
+L15: > Authors:: [[people/Peter Bro Miltersen|Peter Bro Miltersen]],
+L30: problems:: [[../../1_Problems/Data_Structures/Static/Dictionary|Dictionary]] , [[../../1_Problems/Data_Structures/Both/Predecessor|Predecessor]], [[../../1_Problems/Data_Structures/Static/Prefix Parity|Prefix Parity]], [[../../1_Problems/Communication_Complexity/Range Query|Range Query]], [[../../1_Problems/Communication_Complexity/Membership|Membership]], [[../../1_Problems/Communication_Complexity/Greater than|Greater than]], [[../../1_Problems/Communication_Complexity/SetDisjointness|SetDisjointness]] , [[../../1_Problems/Communication_Complexity/Span|Span]]
+---
+File: Papers/larsenSuperLogarithmicLowerBounds2023.md
+L15: > Authors:: [[people/Kasper Green Larsen|Kasper Green Larsen]], [[people/Huacheng Yu|Huacheng Yu]],
+L30: problems:: [[../../1_Problems/Data_Structures/Dynamic/Reachability|Reachability]], 0-XOR is Butterfly graphs
+---
+File: Papers/kaplanMeldableHeapsBoolean2002.md
+L25: > Authors:: [[people/Haim Kaplan|Haim Kaplan]], [[people/Nira Shafrir|Nira Shafrir]], [[people/R. Tarjan|R. Tarjan]],
+L35: problems:: [[../../1_Problems/Data_Structures/Dynamic/Union-Find#^4f4a4d|Boolean Union-Find]] , [[../../1_Problems/Data_Structures/Solutions/Meldable heap|Meldable heap]] problem
+---
+File: Papers/bravermanSemiDirectSum2018.md
+L19: > Authors:: [[people/M. Braverman|M. Braverman]], [[people/Young Kun-Ko|Young Kun-Ko]],
+---
+File: Papers/chattopadhyaySimulationBeatsRichness2018.md
+L15: > Authors:: [[people/Arkadev Chattopadhyay|Arkadev Chattopadhyay]], [[people/Michal Koucký|Michal Koucký]], [[people/Bruno Loff|Bruno Loff]], [[people/Sagnik Mukhopadhyay|Sagnik Mukhopadhyay]],
+---
+File: Papers/kedlayaFastModularComposition2008.md
+L26: > Authors:: [[people/Kiran S. Kedlaya|Kiran S. Kedlaya]], [[people/Christopher Umans|Christopher Umans]],
+L27: > Related:: [[Crossing the logarithmic barrier for dynamic Boolean data structure lower bounds]],
+---
+File: Papers/panigrahyLowerBoundsNeighbor2010.md
+L15: > Authors:: [[people/Rina Panigrahy|Rina Panigrahy]], [[people/Kunal Talwar|Kunal Talwar]], [[people/Udi Wieder|Udi Wieder]],
+L16: > Related:: [[Adapt or die: Polynomial lower bounds for non-adaptive dynamic data structures]], [[Towards polynomial lower bounds for dynamic problems]],
+L27: problems:: [[../../1_Problems/Data_Structures/Both/Nearest Neighbour|Nearest Neighbour]]
+---
+File: Papers/patrascuTimespaceTradeoffsPredecessor2006.md
+L28: > Authors:: [[people/Mihai Pătraşcu|Mihai Pătraşcu]], [[people/Mikkel Thorup|Mikkel Thorup]],
+L40: problems:: [[../../1_Problems/Data_Structures/Both/Predecessor|Predecessor]]
+L50: [[../../1_Problems/Data_Structures/Both/Predecessor|Predecessor]]
+---
+File: Papers/golynskiCellProbeLower2009.md
+L23: > Authors:: [[people/Alexander Golynski|Alexander Golynski]],
+---
+File: Papers/ahleSubsetsAndSupermajorities2019.md
+L21: > Authors:: [[people/Thomas Dybdahl Ahle|Thomas Dybdahl Ahle]], [[people/Jakob Bæk Tejs Knudsen|Jakob Bæk Tejs Knudsen]],
+L31: Problems:: [[Partial Match|Partial Match]] , Approximate [[Similarity Search|Set Similarity Search]] (Subset Search, MIPS, Jaccard)
+---
+File: Papers/boningerNonAdaptiveData2017.md
+L34: > Authors:: [[people/Joseph Boninger|Joseph Boninger]], [[people/Joshua Brody|Joshua Brody]], [[people/O. Kephart|O. Kephart]],
+L46: Techniques::Non-adaptive, Memoryless ideas from [[brody_adapt_2015]][[brody_adapt_2015]]
+---
+File: Papers/jorgensenTightLowerBounds2014.md
+L17: > Authors:: [[people/A. Jørgensen|A. Jørgensen]], [[people/Kasper Green Larsen|Kasper Green Larsen]],
+---
+File: Papers/jayramCellprobeLowerBounds2004.md
+L17: > Authors:: [[people/T. S. Jayram|T. S. Jayram]], [[people/Subhash Khot|Subhash Khot]], [[people/Ravi Kumar|Ravi Kumar]], [[people/Yuval Rabani|Yuval Rabani]],
+L34: problems:: [[Partial Match|Partial Match]] Problem, [[Nearest Neighbour|Nearest Neighbour]] in $\ell_\infty$
+---
+File: Papers/cliffordTightCellProbe2012.md
+L19: > Authors:: [[people/R. Clifford|R. Clifford]], [[people/Markus Jalsenius|Markus Jalsenius]], [[people/Benjamin Sach|Benjamin Sach]],
+---
+File: Papers/beameOptimalBoundsPredecessor2002.md
+L15: > Authors:: [[people/Paul Beame|Paul Beame]], [[people/Faith E. Fich|Faith E. Fich]],
+L30: problems:: [[Predecessor|Predecessor]] , [[Problems/Data_Structures/Static/Prefix Parity|Prefix Parity]] , [[Point Seperation|Point seperation]] , [[Rank|Rank]] problem, [[../../_Problems/Data_Structures/Both/Range Queries/Range Counting|Range Counting]]
+L35: Predecessor reduces to [[Problems/Data_Structures/Static/Prefix Parity|Prefix Parity]] , [[Point Seperation|Point seperation]] , [[Rank|Rank]] problem, [[../../_Problems/Data_Structures/Both/Range Queries/Range Counting|Range Counting]].
+---
+File: gemini_learning_summary.md
+L23: The vault utilizes standard Obsidian wiki-style links, typically in the format `[[link_target]]`. These links can also include:
+L24: - **Aliases:** `[[link_target|display_text]]`
+L25: - **Anchors/Headings:** `[[link_target#heading]]`
+---
+File: Techniques/Static/Cell Sampling is Natural.md
+L6: - there are some de-randomized variants which improve slightly. [[Literature/DS_papers/golovneDerandomizationCellSampling2023|golovneDerandomizationCellSampling2023]]
+---
+File: Techniques/Static/Round elimination is Natural.md
+L8: [[Transdichotomous bound]] ?
+L10: Round elimination gives a lb on the static [[../../1_Problems/Data_Structures/Both/Predecessor]] problem $(n^{O(1)}, w , (\log n)^{1/3})$.
+---
+    """
+
+    parsed_links = parse_links_from_search_results(search_results)
+    print(json.dumps(parsed_links, indent=4))
